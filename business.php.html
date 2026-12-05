@@ -116,7 +116,6 @@
 
         gtag('config', 'AW-16685692615');
     </script>
-    
 
 </head>
 
@@ -129,7 +128,7 @@
 
 		<header class="header">
 		<div class="row">
-			<a href="business.php.html" class="logo">광안 센텀 비스타동원 로고</a>
+			<a href="index.htm" class="logo">광안 센텀 비스타동원 로고</a>
 			<div class="right_box">
 				<nav class="nav_wrap">
 					<ul class="nav">
@@ -148,6 +147,15 @@
 				<a href="tel:010-5957-1400" class="tel custom-tel"><span class="tel-prefix">010)</span><span class="tel-main">5957-1400</span></a>
 				<!-- <div class="menu_btn">사이드 메뉴</div> -->
 			</div>
+			<div class="m_header_btns">
+			<a href="tel:010-5957-1400" class="m_tel_btn" aria-label="전화상담">
+				<span class="sr_only">전화상담</span>
+			</a>
+			<button type="button" class="m_menu_open_btn m_menu_btn" aria-label="메뉴열기">
+				<span class="sr_only">메뉴열기</span>
+			</button>
+		</div>
+			
 		</div>
 		<div class="drop_menu">
 			<ul class="drop">
@@ -224,9 +232,53 @@
 		</div>
 	</header>
 
+	<div class="m_sub_visual_wrap">
+	<div class="m_sub_hero" style="background-image: url('img/sub/parallax_bg.jpg');">
+		<div class="m_sub_hero_inner">
+			<p class="m_sub_cate" id="mSubCateLabel">사업안내</p>
+			<span class="m_sub_line"></span>
+			<h1 class="m_sub_page_title" id="mSubPageTitle">사업개요</h1>
+		</div>
+	</div>
+
+	<div class="m_sub_breadcrumb">
+		<a href="index.htm" class="m_sub_home_btn" aria-label="메인으로 이동">&#8962;</a>
+
+		<div class="m_sub_dd_col" id="mDepth1Dropdown">
+			<button type="button" class="m_sub_dd_btn" aria-expanded="false">
+				<span class="m_sub_dd_text" id="mDepth1Current">사업안내</span>
+				<span class="m_sub_dd_arrow">&gt;</span>
+			</button>
+			<ul class="m_sub_dd_list">
+				<li><a href="business.php.html" data-depth1="사업안내">사업안내</a></li>
+				<li><a href="cpx_layout.php.html" data-depth1="단지안내">단지안내</a></li>
+				<li><a href="unitplan.php.html" data-depth1="세대안내">세대안내</a></li>
+				<li><a href="member_rec_anc.php.html" data-depth1="분양안내">분양안내</a></li>
+				<li><a href="news.php.html" data-depth1="홍보센터">홍보센터</a></li>
+				<li><a href="registration.php.html" data-depth1="관심고객등록">관심고객등록</a></li>
+			</ul>
+		</div>
+
+		<div class="m_sub_dd_col" id="mDepth2Dropdown">
+			<button type="button" class="m_sub_dd_btn" aria-expanded="false">
+				<span class="m_sub_dd_text" id="mDepth2Current">사업개요</span>
+				<span class="m_sub_dd_arrow">&gt;</span>
+			</button>
+			<ul class="m_sub_dd_list" id="mDepth2List">
+				<li><a href="business.php.html">사업개요</a></li>
+				<li><a href="brand.php.html">브랜드소개</a></li>
+				<li><a href="position.php.html">입지환경</a></li>
+				<li><a href="premium.php.html">프리미엄6</a></li>
+				<li><a href="location.php.html">오시는길</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
 	
 <link rel="stylesheet" href="css/sub.css?1795137880">
+<link rel="stylesheet" href="css/m_sub.css">
 <script src="js/sub.js?1795137880"></script>
+<script src="js/m_sub.js"></script>
 
 <div class="parallax ">
 	<div class="bg"></div>
@@ -277,6 +329,48 @@
 			<!-- <h6>사업개요</h6> -->
 						<img src="img/sub/business_img_v3.jpg?new">
 			
+						<div class="m_biz_overview_wrap">
+	<div class="m_biz_visual_box">
+		<img src="img/sub/m_business_img_v3.jpg" alt="광안 센텀 비스타동원 사업개요 투시도">
+	</div>
+	<table class="m_biz_table">
+		<tbody>
+			<tr>
+				<th>대 지 위 치</th>
+				<td>부산광역시 수영구 광안동 971번지 일원</td>
+			</tr>
+			<tr>
+				<th>대 지 면 적</th>
+				<td>22,085㎡</td>
+			</tr>
+			<tr>
+				<th>건 축 면 적</th>
+				<td>3,607.2640㎡</td>
+			</tr>
+			<tr>
+				<th>연 면 적</th>
+				<td>76,578.5968㎡</td>
+			</tr>
+			<tr>
+				<th>건 폐 율</th>
+				<td>16.33%</td>
+			</tr>
+			<tr>
+				<th>용 적 률</th>
+				<td>232.31%</td>
+			</tr>
+			<tr>
+				<th>규 모</th>
+				<td>지하 3층 ~ 지상 29층</td>
+			</tr>
+			<tr>
+				<th>세 대 수</th>
+				<td>59㎡ / 84㎡ 총 525세대</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
 			<div class="sub_f">
 				<dl>
 					<dt>※</dt>
@@ -332,6 +426,64 @@
 		<li></li>
 		<li><a href="registration.php.html"></a></li>
 	</ul>
+</div>
+
+<div id="mNavDrawer" class="m_nav_drawer" aria-hidden="true">
+	<div class="m_nav_inner">
+		<button type="button" id="mNavCloseBtn" class="m_nav_close" aria-label="메뉴닫기">&times;</button>
+		<div class="m_nav_logo">
+			<a href="business.php.html"><img src="img/logo_sub_img_new.png" alt="광안 센텀 비스타동원"></a>
+		</div>
+		<ul class="m_nav_list">
+			<li class="m_nav_item has-sub">
+				<button type="button" class="m_nav_depth1">사업안내</button>
+				<ul class="m_nav_depth2">
+					<li><a href="business.php.html">사업개요</a></li>
+					<li><a href="brand.php.html">브랜드소개</a></li>
+					<li><a href="position.php.html">입지환경</a></li>
+					<li><a href="premium.php.html">프리미엄6</a></li>
+					<li><a href="location.php.html">오시는길</a></li>
+				</ul>
+			</li>
+			<li class="m_nav_item has-sub">
+				<button type="button" class="m_nav_depth1">단지안내</button>
+				<ul class="m_nav_depth2">
+					<li><a href="cpx_layout.php.html">단지배치도</a></li>
+					<li><a href="no_layout.php.html">동호수배치도</a></li>
+					<li><a href="community.php.html">커뮤니티</a></li>
+					<li><a href="system.php.html">스마트시스템</a></li>
+					<li><a href="agreement.php.html">구내용 이동통신설비 협의서</a></li>
+				</ul>
+			</li>
+			<li class="m_nav_item has-sub">
+				<button type="button" class="m_nav_depth1">세대안내</button>
+				<ul class="m_nav_depth2">
+					<li><a href="unitplan.php.html">평면안내</a></li>
+					<li><a href="vr.php.html?CATE=01">E모델하우스</a></li>
+					<li><a href="interior.php.html">인테리어</a></li>
+					<li><a href="finishing.php.html">마감재리스트</a></li>
+				</ul>
+			</li>
+			<li class="m_nav_item has-sub">
+				<button type="button" class="m_nav_depth1">분양안내</button>
+				<ul class="m_nav_depth2">
+					<li><a href="member_rec_anc.php.html">모집공고</a></li>
+					<li><a href="visit.html">방문예약</a></li>
+				</ul>
+			</li>
+			<li class="m_nav_item has-sub">
+				<button type="button" class="m_nav_depth1">홍보센터</button>
+				<ul class="m_nav_depth2">
+					<li><a href="news.php.html">언론보도</a></li>
+					<li><a href="promotion.php.html">홍보영상</a></li>
+					<li><a href="winner.php.html">이벤트당첨자</a></li>
+				</ul>
+			</li>
+			<li class="m_nav_item">
+				<a href="registration.php.html" class="m_nav_depth1">관심고객등록</a>
+			</li>
+		</ul>
+	</div>
 </div>
 
 <script src="experiment/responsive-image-maps/jquery.rwdImageMaps.min.js"></script> 

@@ -693,9 +693,9 @@ input:checked {
 }
 
 /* 서브페이지 하위메뉴(.drop) 위치 통일 */
-.header .drop_menu .drop {
-	right: 268px !important;
-}
+/*.header .drop_menu .drop {
+	right: 210px !important;
+}*/
 /* 서브페이지 푸터 오른쪽: 010-5957-1400 및 로고·문구 표시 */
 .footer .rt_area {
 	display: flex !important;
@@ -740,4 +740,85 @@ input:checked {
 	text-decoration: none !important;
 	font-family: 'Pretendard', 'Noto Sans KR', '맑은 고딕', sans-serif;
 	letter-spacing: -0.5px;
+}
+
+
+
+
+.visit_pc_footer {
+	display: none;
+}
+
+@media screen and (min-width: 992px) {
+	.visit_pc_footer {
+		display: block !important;
+		width: 100% !important;
+		background-color: #11243a !important;
+		color: #ffffff !important;
+		padding: 48px 40px !important;
+		box-sizing: border-box !important;
+		clear: both;
+		position: relative;
+		z-index: 10;
+	}
+	.visit_pc_footer_inner {
+		max-width: 1480px;
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+	}
+	.visit_pc_footer .cp_info .top__ {
+		margin: 0 0 6px;
+		font-size: 18px;
+		font-weight: 700;
+		color: #ffffff !important;
+	}
+	.visit_pc_footer .cp_info .bt__ {
+		margin: 0;
+		font-size: 14px;
+		letter-spacing: 0.5px;
+		color: rgba(255, 255, 255, 0.88) !important;
+	}
+	.visit_pc_footer .pharases {
+		margin-top: 18px;
+		font-size: 12px;
+		line-height: 1.6;
+		color: #b8bec6 !important;
+	}
+	.visit_pc_footer .rt_area {
+		text-align: right;
+		flex-shrink: 0;
+	}
+	.visit_pc_footer .ft_brand_wrap {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 6px;
+		margin-bottom: 10px;
+	}
+	.visit_pc_footer .ft_logo_img {
+		max-height: 42px;
+		width: auto;
+		display: block;
+	}
+	.visit_pc_footer .ft_brand_sub {
+		font-size: 13px;
+		color: rgba(255, 255, 255, 0.88) !important;
+	}
+	.visit_pc_footer .ft_tel {
+		display: inline-block;
+		font-size: 32px;
+		font-weight: 800;
+		color: #ffffff !important;
+		text-decoration: none;
+		line-height: 1.1;
+	}
+}
+
+@media screen and (max-width: 991px) {
+	.visit_pc_footer {
+		display: none !important;
+	}
 }

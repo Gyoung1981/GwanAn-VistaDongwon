@@ -223,23 +223,60 @@ body {
 }
 
 .open_banner_bt {
-	position:fixed;
+	position: fixed;
 	top: calc(50% + 145px);
 	transform: translateY(-50%);
-	right: 65px;
-	text-align:center;
+	right: 68px;
+	text-align: center;
 	z-index: 999;
-	background-color: #990544;
+	background: radial-gradient(circle at 50% 50%, #ad0950 0%, #990544 62%, #e56b9c 100%);
+	box-shadow: 0 0 20px 8px rgba(229, 107, 156, 0.38);
 	width: 108px;
 	height: 108px;
 	color: #fff;
-	font-family:'NotoSansKR-Regular';
-	font-size: 19px;
+	font-family: 'NotoSansKR-Light', 'NotoSansKR-Regular', 'Noto Sans KR', sans-serif;
+	font-size: 17px;
+	font-weight: 300;
 	border-radius: 50%;
+	overflow: visible;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	line-height: 25px;
+	line-height: 22px;
+	text-decoration: none;
+	transition: all 400ms;
+}
+
+.open_banner_bt .bg {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 144px;
+	height: 146px;
+	transform: translate(-50%, -50%);
+	background-image: url('../img/main/section01_banner_text.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	opacity: 0.9;
+	animation: CircleRotateOuter 7s linear infinite;
+	pointer-events: none;
+	z-index: -1;
+}
+
+.open_banner_bt .visit_label {
+	position: relative;
+	z-index: 2;
+}
+
+@keyframes CircleRotateOuter {
+	0% {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+
+	100% {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
 }
 
 .section_01 .swiper-slide {
@@ -500,6 +537,10 @@ body {
 		opacity: 1;
 		visibility:visible;
     }
+}
+
+.m_slider02_copy {
+	display: none;
 }
 
 .section_02 {
@@ -1288,10 +1329,6 @@ body {
 .header.f .tel.custom-tel span {
 	color: #ffffff !important;
 }
-/* 하위메뉴(.drop) 가로 위치 미세 조정 */
-.header .drop_menu .drop {
-	right: 268px !important;
-}
 
 /* 푸터 오른쪽: logo_sub_img_new 로고 + 문구 + 동일 크기 010-5957-1400 */
 .footer .rt_area {
@@ -1340,4 +1377,194 @@ body {
 	display: inline-flex;
 	align-items: baseline;
 	gap: 0;
+}
+
+@media screen and (max-width: 991px) {
+	.section_02,
+	.section_05 .row,
+	.section_06 .row {
+		min-width: 0 !important;
+		width: 100% !important;
+	}
+
+	#fp-nav {
+		display: none !important;
+	}
+
+	.section_01 .swiper_main_slider .swiper-slide .bg_wrap {
+		position: absolute !important;
+		inset: 0 !important;
+		z-index: 1 !important;
+		overflow: hidden !important;
+	}
+
+	.section_01 .swiper_main_slider .swiper-slide .text__box {
+		position: relative !important;
+		z-index: 2 !important;
+	}
+
+	.section_01 .swiper_main_slider .swiper-slide.first .bg {
+		display: block !important;
+		opacity: 1 !important;
+		position: absolute !important;
+		inset: 0 !important;
+		width: 100% !important;
+		height: 100% !important;
+		background-image: url('../img/main/m_section01_slider01_bg.png') !important;
+		background-size: cover !important;
+		background-position: center bottom !important;
+		background-repeat: no-repeat !important;
+	}
+
+	.section_01 .swiper_main_slider .swiper-slide.second .bg {
+		display: block !important;
+		opacity: 1 !important;
+		position: absolute !important;
+		inset: 0 !important;
+		width: 100% !important;
+		height: 100% !important;
+		background-image: url('../img/main/m_section01_slider02_bg.png') !important;
+		background-size: cover !important;
+		background-position: center bottom !important;
+		background-repeat: no-repeat !important;
+	}
+
+	.section_01 .swiper_main_slider .first .text__box {
+		position: absolute !important;
+		top: 22% !important;
+		left: 50% !important;
+		transform: translateX(-50%) !important;
+		width: 82% !important;
+		max-width: 340px !important;
+		padding: 0 !important;
+		text-align: center !important;
+		box-sizing: border-box !important;
+	}
+
+	.section_01 .swiper_main_slider .first .text__box .text__ {
+		margin-bottom: 16px !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__box {
+		position: absolute !important;
+		top: 26% !important;
+		left: 50% !important;
+		transform: translateX(-50%) !important;
+		width: 84% !important;
+		max-width: 350px !important;
+		padding: 0 !important;
+		text-align: center !important;
+		box-sizing: border-box !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__box .text__ {
+		position: relative !important;
+		top: auto !important;
+		left: auto !important;
+		transform: none !important;
+		margin-bottom: 14px !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__ img,
+	.section_01 .swiper_main_slider .second .text__ .pc_only_img {
+		display: none !important;
+		visibility: hidden !important;
+		opacity: 0 !important;
+		width: 0 !important;
+		height: 0 !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__ .m_slider02_copy {
+		display: block !important;
+		color: #ffffff !important;
+		font-size: 30px !important;
+		font-weight: 700 !important;
+		line-height: 1.32 !important;
+		text-align: center !important;
+		letter-spacing: -0.02em !important;
+		margin: 0 !important;
+		word-break: keep-all !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__ .m_slider02_copy .point_purple {
+		color: #b83b6f !important;
+	}
+
+	.section_01 .swiper_main_slider .second .text__box .logo__ {
+		padding-top: 0 !important;
+		margin-top: 16px !important;
+	}
+
+	.section_01 .swiper_main_slider .text__ img {
+		width: 100% !important;
+		max-width: 320px !important;
+		height: auto !important;
+		margin: 0 auto !important;
+	}
+
+	.section_01 .swiper_main_slider .logo__ img {
+		width: auto !important;
+		max-width: 170px !important;
+		height: auto !important;
+		margin: 0 auto !important;
+	}
+
+	.open_banner {
+		top: auto !important;
+		bottom: 92px !important;
+		right: 12px !important;
+		width: 72px !important;
+		height: 72px !important;
+		line-height: 72px !important;
+		transform: none !important;
+	}
+
+	.open_banner .bg {
+		background-size: contain !important;
+		background-repeat: no-repeat !important;
+		background-position: center !important;
+		top: 0 !important;
+	}
+
+	.open_banner img {
+		width: 54px !important;
+		height: auto !important;
+	}
+
+	.open_banner_bt {
+		top: auto !important;
+		bottom: 14px !important;
+		right: 20px !important;
+		width: 56px !important;
+		height: 56px !important;
+		background: radial-gradient(circle at 50% 50%, #ad0950 0%, #990544 62%, #e56b9c 100%) !important;
+		box-shadow: 0 0 12px 4px rgba(229, 107, 156, 0.38) !important;
+		font-family: 'NotoSansKR-Light', 'NotoSansKR-Regular', 'Noto Sans KR', sans-serif !important;
+		font-size: 11px !important;
+		font-weight: 300 !important;
+		line-height: 1.2 !important;
+		transform: none !important;
+		overflow: visible !important;
+	}
+
+	.open_banner_bt .bg {
+		position: absolute !important;
+		top: 50% !important;
+		left: 50% !important;
+		width: 72px !important;
+		height: 72px !important;
+		background-image: url('../img/main/section01_banner_text.png') !important;
+		background-size: contain !important;
+		background-repeat: no-repeat !important;
+		background-position: center !important;
+		opacity: 0.9 !important;
+		animation: CircleRotateOuter 7s linear infinite !important;
+		pointer-events: none !important;
+		z-index: -1 !important;
+	}
+
+	.open_banner_bt .visit_label {
+		position: relative !important;
+		z-index: 2 !important;
+	}
 }

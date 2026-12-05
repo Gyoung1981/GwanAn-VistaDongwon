@@ -130,7 +130,7 @@ body {
 .header .drop_menu .drop {
 	position:absolute;
 	z-index: 998;
-	right: 380px;
+	
 	/*right: 260px;*/
 	font-size:15.5px;
 	display: flex;
@@ -237,9 +237,7 @@ body {
 		width: 196px;
 	}
 
-	.header .drop_menu .drop {
-		right: 266px;
-	}
+	
 }
 
 @media(max-width:1440px) {
@@ -447,4 +445,82 @@ body {
 @media(max-width:575px) {
 
 
+}
+
+
+
+
+/* PC 전용(992px 이상): 방문예약 버튼(자주색 원 + 회전원) 고정 */
+@media screen and (min-width: 992px) {
+	a.open_banner_bt,
+	.open_banner_bt {
+		position: fixed !important;
+		top: calc(50% + 145px);
+		right: 68px;
+		left: auto;
+		bottom: auto;
+		transform: translateY(-50%);
+		text-align: center;
+		z-index: 99999 !important;
+		background: radial-gradient(circle at 50% 50%, #ad0950 0%, #990544 62%, #e56b9c 100%) !important;
+		box-shadow: 0 0 20px 8px rgba(229, 107, 156, 0.38) !important;
+		width: 108px !important;
+		height: 108px !important;
+		color: #fff !important;
+		font-family: 'NotoSansKR-Light', 'NotoSansKR-Regular', 'Noto Sans KR', sans-serif !important;
+		font-size: 17px !important;
+		font-weight: 300 !important;
+		border-radius: 50% !important;
+		overflow: visible !important;
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+		line-height: 22px !important;
+		text-decoration: none !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+		transition: all 400ms;
+		cursor: pointer;
+	}
+
+	a.open_banner_bt .bg,
+	.open_banner_bt .bg {
+		position: absolute !important;
+		top: 50% !important;
+		left: 50% !important;
+		width: 144px !important;
+		height: 146px !important;
+		transform: translate(-50%, -50%);
+		background-image: url('../img/main/section01_banner_text.png') !important;
+		background-size: contain !important;
+		background-repeat: no-repeat !important;
+		background-position: center !important;
+		opacity: 0.9 !important;
+		animation: CircleRotateOuter 7s linear infinite !important;
+		pointer-events: none;
+		z-index: -1;
+	}
+
+	a.open_banner_bt .visit_label,
+	.open_banner_bt .visit_label {
+		position: relative;
+		z-index: 2;
+		color: #fff;
+	}
+}
+
+@media screen and (max-width: 991px) {
+	.open_banner_bt {
+		display: none !important;
+	}
+}
+
+@keyframes CircleRotateOuter {
+	0% {
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+
+	100% {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
 }
