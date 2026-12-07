@@ -1558,6 +1558,24 @@
 	}
 }
 
+@media screen and (max-width: 991px) {
+	.section_02,
+	.section_02 .fp-tableCell,
+	.section_02 .row,
+	.m_sec02_wrap {
+		height: auto !important;
+		min-height: 0 !important;
+		max-height: none !important;
+		overflow: visible !important;
+	}
+
+	.m_sec02_wrap {
+		padding-top: 24px !important;
+		padding-bottom: 24px !important;
+		box-sizing: border-box !important;
+	}
+}
+
 /* 모바일(991px 이하): 섹션2 PC 박스 숨김 & PC 버전과 동일한 순차 등장 */
 	.section_02 .pc_sec02_box,
 	.section_02 .fx__ {
