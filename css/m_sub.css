@@ -754,12 +754,12 @@
 @media screen and (max-width: 991px) {
 	.pc_location_img,
 	.container .row > img[src*="sub/location.jpg"],
-	.m_location_links {
+	.m_location_links,
+	body .container.m_loc_container .row .sub_f {
 		display: none !important;
 	}
 
-	/* 세로 긴 광안대교 사진이 한 화면 높이로 시원하게 꽉 차도록 설정 */
-	body .container:has(.m_location_wrap) {
+	body .container.m_loc_container {
 		position: relative !important;
 		display: block !important;
 		min-height: calc(100vh - 60px) !important;
@@ -773,7 +773,7 @@
 		overflow: visible !important;
 	}
 
-	body .container:has(.m_location_wrap)::before {
+	body .container.m_loc_container::before {
 		content: '' !important;
 		position: absolute !important;
 		inset: 0 !important;
@@ -787,7 +787,7 @@
 		pointer-events: none !important;
 	}
 
-	body .container:has(.m_location_wrap) .row {
+	body .container.m_loc_container .row {
 		position: relative !important;
 		z-index: 2 !important;
 		display: block !important;
@@ -908,7 +908,7 @@
 	}
 
 	/* 서브페이지 하단 면책 문구가 광안대교를 가리지 않도록 오시는길 모바일에서는 숨김 */
-	body .container:has(.m_location_wrap) .row .sub_f {
+	body .container.m_loc_container .row .sub_f {
 		display: none !important;
 	}
 
