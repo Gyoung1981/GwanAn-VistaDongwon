@@ -761,15 +761,16 @@
 	/* 세로 긴 광안대교 사진이 한 화면 높이로 시원하게 꽉 차도록 설정 */
 	body .container:has(.m_location_wrap) {
 		position: relative !important;
+		display: block !important;
 		min-height: calc(100vh - 60px) !important;
 		min-height: calc(100svh - 60px) !important;
 		height: auto !important;
 		background-color: #102338 !important;
 		background-image: url('../img/mobile_sub/m_section06_slider_bg.png') !important;
 		background-size: cover !important;
-		background-position: center top !important;
+		background-position: center center !important;
 		background-repeat: no-repeat !important;
-		overflow: hidden !important;
+		overflow: visible !important;
 	}
 
 	body .container:has(.m_location_wrap)::before {
@@ -778,9 +779,9 @@
 		inset: 0 !important;
 		background: linear-gradient(
 			180deg,
-			rgba(16, 35, 56, 0.16) 0%,
-			rgba(16, 35, 56, 0.06) 45%,
-			rgba(16, 35, 56, 0.14) 100%
+			rgba(16, 35, 56, 0.20) 0%,
+			rgba(16, 35, 56, 0.10) 50%,
+			rgba(16, 35, 56, 0.28) 100%
 		) !important;
 		z-index: 1 !important;
 		pointer-events: none !important;
@@ -789,14 +790,10 @@
 	body .container:has(.m_location_wrap) .row {
 		position: relative !important;
 		z-index: 2 !important;
-		width: 100% !important;
-		min-width: 0 !important;
-		min-height: calc(100vh - 60px) !important;
-		min-height: calc(100svh - 60px) !important;
-		margin: 0 auto !important;
-		padding: 0 !important;
+		display: block !important;
 		background: transparent !important;
 		background-color: transparent !important;
+		background-image: none !important;
 	}
 
 	.m_location_wrap {
