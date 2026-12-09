@@ -1573,7 +1573,8 @@
 	}
 }
 
-/* 모바일(991px 이하): 섹션2 PC 박스 숨김 & PC 버전과 동일한 순차 등장 */
+/* 모바일(991px 이하): 섹션2 위아래 정렬 복구 및 순차 등장 */
+@media screen and (max-width: 991px) {
 	.section_02 .pc_sec02_box,
 	.section_02 .fx__ {
 		display: none !important;
@@ -1584,6 +1585,7 @@
 		max-width: 100% !important;
 		padding: 0 !important;
 		margin: 0 auto !important;
+		overflow: visible !important;
 	}
 
 	.m_sec02_wrap {
@@ -1593,9 +1595,13 @@
 		text-align: left !important;
 		width: 100% !important;
 		max-width: 100% !important;
-		padding: 24px 0 0 !important;
+		height: auto !important;
+		min-height: 0 !important;
+		max-height: none !important;
+		padding: 20px 0 24px !important;
 		margin: 0 auto !important;
 		box-sizing: border-box !important;
+		overflow: visible !important;
 	}
 
 	@keyframes mSec02TextWipe {
@@ -1758,6 +1764,7 @@
 		height: auto !important;
 		display: block !important;
 	}
+}
 
 /* 모바일(991px 이하): 섹션 2·6 진입 시에도 헤더 및 전화/메뉴 버튼 최상단 고정 */
 	header.header {
