@@ -1558,18 +1558,21 @@
 @media screen and (max-width: 991px) {
 	.section_02,
 	.section_02 .fp-tableCell,
-	.section_02 .row,
-	.m_sec02_wrap {
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
-		overflow: visible !important;
+	.section_02 .row {
+		height: calc(var(--vh, 1vh) * 100) !important;
+		min-height: calc(var(--vh, 1vh) * 100) !important;
+		max-height: calc(var(--vh, 1vh) * 100) !important;
+		overflow: hidden !important;
 	}
 
 	.m_sec02_wrap {
-		padding-top: 24px !important;
-		padding-bottom: 24px !important;
+		height: 100% !important;
+		min-height: 0 !important;
+		max-height: 100% !important;
+		padding: 16px 0 18px !important;
 		box-sizing: border-box !important;
+		overflow-y: auto !important;
+		overflow-x: hidden !important;
 	}
 }
 
@@ -1585,7 +1588,7 @@
 		max-width: 100% !important;
 		padding: 0 !important;
 		margin: 0 auto !important;
-		overflow: visible !important;
+		overflow: hidden !important;
 	}
 
 	.m_sec02_wrap {
@@ -1595,13 +1598,10 @@
 		text-align: left !important;
 		width: 100% !important;
 		max-width: 100% !important;
-		height: auto !important;
 		min-height: 0 !important;
-		max-height: none !important;
 		padding: 20px 0 24px !important;
 		margin: 0 auto !important;
 		box-sizing: border-box !important;
-		overflow: visible !important;
 	}
 
 	@keyframes mSec02TextWipe {
