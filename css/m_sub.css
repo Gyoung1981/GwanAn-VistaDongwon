@@ -1764,6 +1764,16 @@
 		height: auto !important;
 		display: block !important;
 	}
+
+	/* ▼ 여기(섹션2 블록 안쪽 끝)에 추가 */
+	.section_02 .fp-tableCell {
+		display: block !important;
+		vertical-align: top !important;
+	}
+
+	.section_02 {
+		scroll-margin-top: 60px;
+	}
 }
 
 /* 모바일(991px 이하): 섹션 2·6 진입 시에도 헤더 및 전화/메뉴 버튼 최상단 고정 */
@@ -2024,12 +2034,19 @@
 @media screen and (max-width: 991px) {
 	/* PC(992px 이상)에서 모바일 섹션3 숨김용 기본값은 미디어쿼리 밖 상단에 두셔도 됩니다 */
 	.section_04 .pc_sec04_box,
+	.section_04 .fp-tableCell,
 	.section_04 .fx__ {
 		display: none !important;
 	}
 	/* PC(992px 이상)에서 모바일 섹션4 숨김용 기본값은 미디어쿼리 밖 상단에 두셔도 됩니다 */
 	.section_04 .pc_sec04_box {
 		display: none !important;
+	}
+
+	.section_04 .fp-tableCell {
+		height: auto !important;
+		min-height: 0 !important;
+		max-height: none !important;
 	}
 
 	.section_04 {
@@ -2043,8 +2060,8 @@
 		width: 100% !important;
 		max-width: 100% !important;
 		height: auto !important;
-		min-height: calc(var(--vh) - 60px) !important;
-		margin-top: 60px !important;
+		min-height: 0 !important;
+		margin-top: 0 !important;
 		padding: 0 !important;
 		display: block !important;
 	}
@@ -2052,7 +2069,7 @@
 	.m_sec04_wrap {
 		display: block !important;
 		width: 100% !important;
-		padding: 44px 20px 48px !important;
+		padding: 36px 20px 40px !important;
 		box-sizing: border-box !important;
 	}
 
@@ -2211,13 +2228,31 @@
 		display: none !important;
 	}
 
+	.section_05 .fp-tableCell {
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+}
+
+.section_05 {
+	background-color: #0b0b0c !important;
+}
+
+.m_sec04_wrap {
+	padding: 24px 20px 24px !important;
+}
+
+.m_sec05_wrap {
+	padding: 12px 18px 24px !important;
+}
+
 	.section_05 .row {
 		position: relative !important;
 		width: 100% !important;
 		min-width: 0 !important;
 		height: auto !important;
-		min-height: calc(var(--vh) - 60px) !important;
-		margin-top: 60px !important;
+		min-height: 0 !important;
+		margin-top: 0 !important;
 		padding: 0 !important;
 		background-color: #0b0b0c !important;
 		overflow: hidden !important;
@@ -2227,7 +2262,7 @@
 		position: relative !important;
 		display: block !important;
 		width: 100% !important;
-		min-height: calc(var(--vh) - 60px) !important;
+		min-height: 0 !important;
 		padding: 18px 18px 28px !important;
 		box-sizing: border-box !important;
 		background-color: #0b0b0c !important;
@@ -2333,7 +2368,7 @@
 	/* 한글(교통특권·자연특권·교육특권·개발 수혜·생활 인프라·비스타동원) 글자 크기 동일 비율 보정 */
 	.m_s5_slide.first .m_s5_text_img  { max-width: 245px !important; }
 	.m_s5_slide.second .m_s5_text_img { max-width: 245px !important; }
-	.m_s5_slide.third .m_s5_text_img  { max-width: 3000px !important; }
+	.m_s5_slide.third .m_s5_text_img  { max-width: 245px !important; }
 	.m_s5_slide.forth .m_s5_text_img  { max-width: 255px !important; }
 	.m_s5_slide.fifth .m_s5_text_img  { max-width: 200px !important; }
 	.m_s5_slide.sixth .m_s5_text_img  { max-width: 300px !important; }
