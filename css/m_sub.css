@@ -1556,30 +1556,26 @@
 }
 
 @media screen and (max-width: 991px) {
-	.section_02,
-	.section_02 .fp-tableCell,
-	.section_02 .row {
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
-		overflow: visible !important;
-	}
-
-	.m_sec02_wrap {
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
-		padding: 20px 0 24px !important;
-		box-sizing: border-box !important;
-		overflow: visible !important;
-	}
-}
-
-/* 모바일(991px 이하): 섹션2 위아래 정렬 복구 및 순차 등장 */
-@media screen and (max-width: 991px) {
 	.section_02 .pc_sec02_box,
 	.section_02 .fx__ {
 		display: none !important;
+	}
+
+	.section_02 {
+		height: auto !important;
+		min-height: 0 !important;
+		max-height: none !important;
+		overflow: visible !important;
+		scroll-margin-top: 60px;
+	}
+
+	.section_02 .fp-tableCell {
+		display: block !important;
+		vertical-align: top !important;
+		height: auto !important;
+		min-height: 0 !important;
+		max-height: none !important;
+		overflow: visible !important;
 	}
 
 	.section_02 .row {
@@ -1768,16 +1764,6 @@
 		max-width: 100% !important;
 		height: auto !important;
 		display: block !important;
-	}
-
-	/* ▼ 여기(섹션2 블록 안쪽 끝)에 추가 */
-	.section_02 .fp-tableCell {
-		display: block !important;
-		vertical-align: top !important;
-	}
-
-	.section_02 {
-		scroll-margin-top: 60px;
 	}
 }
 
