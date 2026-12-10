@@ -1722,7 +1722,7 @@
 	.m_sec02_map_box {
 		width: 100% !important;
 		max-width: 100% !important;
-		margin: 2px 0 0 !important;
+		margin: 6px 0 0 !important;
 		padding: 0 !important;
 		border-radius: 6px !important;
 		overflow: hidden !important;
@@ -1730,16 +1730,18 @@
 		box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08) !important;
 	}
 
+	.m_sec02_map_img {
+		display: block !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		height: auto !important;
+		margin: 0 !important;
+		object-fit: contain !important;
+	}
+
 	.section_02.active .m_sec02_map_box,
 	.section_02.m_sec02_play .m_sec02_map_box {
 		animation: mSec02MapFullSmoothIn 1.15s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-	}
-
-	.m_sec02_img {
-		display: block !important;
-		max-width: 100% !important;
-		height: auto !important;
-		object-fit: contain !important;
 	}
 
 	.m_sec02_top_img {
@@ -2258,7 +2260,7 @@
 		display: block !important;
 		width: 100% !important;
 		min-height: 0 !important;
-		padding: 16px 18px 24px !important;
+		padding: 18px 18px 28px !important;
 		box-sizing: border-box !important;
 		background-color: #0b0b0c !important;
 		overflow: hidden !important;
@@ -2270,7 +2272,7 @@
 		width: 100% !important;
 		height: 100% !important;
 		object-fit: cover !important;
-		opacity: 0.72 !important;
+		opacity: 0.85 !important;
 		pointer-events: none !important;
 		user-select: none !important;
 		z-index: 0 !important;
