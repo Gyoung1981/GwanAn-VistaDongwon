@@ -29,7 +29,49 @@
 		sec06.classList.remove('m_sec06_play');
 	}
 
+	function syncMobileHeaderTone() {
+		var header = document.querySelector('header.header');
+		if (!header) return;
+
+		if (!isMobile()) {
+			header.classList.remove('m-header-light', 'm-header-dark');
+			return;
+		}
+
+		// 서브페이지(m_sub_visual_wrap 존재)는 상단 히어로 배경이 어두우므로 light 유지
+		if (document.querySelector('.m_sub_visual_wrap')) {
+			header.classList.add('m-header-light');
+			header.classList.remove('m-header-dark');
+			return;
+		}
+
+		var sections = document.querySelectorAll('#fullpage .section');
+		if (!sections.length) return;
+
+		var probeY = 100;
+		var current = sections[0];
+		for (var i = 0; i < sections.length; i++) {
+			var rect = sections[i].getBoundingClientRect();
+			if (rect.top <= probeY && rect.bottom > 40) {
+				current = sections[i];
+				break;
+			}
+			if (rect.top <= probeY) {
+				current = sections[i];
+			}
+		}
+
+		// 밝은 배경: section_02, section_06 / 어두운 배경: section_01, section_03, section_04, section_05
+		var isDarkTone =
+			current.classList.contains('section_02') ||
+			current.classList.contains('section_06');
+
+		header.classList.toggle('m-header-dark', isDarkTone);
+		header.classList.toggle('m-header-light', !isDarkTone);
+	}
+
 	function checkSectionsInView() {
+		syncMobileHeaderTone();
 		if (!isMobile()) {
 			resetMobileSec02();
 			resetMobileSec06();
