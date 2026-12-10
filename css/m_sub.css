@@ -1629,7 +1629,7 @@
 	@keyframes mSec02TextLeftIn {
 		0% {
 			opacity: 0;
-			transform: translate3d(-18px, 0, 0);
+			transform: translate3d(-24px, 0, 0);
 		}
 		100% {
 			opacity: 1;
@@ -1653,7 +1653,7 @@
 	@keyframes mSec02MapFullSmoothIn {
 		0% {
 			opacity: 0;
-			transform: translate3d(0, 16px, 0) scale(0.985);
+			transform: translate3d(0, 22px, 0) scale(0.985);
 		}
 		100% {
 			opacity: 1;
@@ -1682,22 +1682,22 @@
 
 	.section_02.active .m_sec02_head .m_sec02_top_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_top_img {
-		animation: mSec02TextLeftIn 0.75s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02TextLeftIn 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_line,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_line {
-		animation: mSec02LineGrow 0.6s 0.25s ease-out both;
+		animation: mSec02LineGrow 0.75s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_subtop_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_subtop_img {
-		animation: mSec02TextLeftIn 0.75s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02TextLeftIn 0.85s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_md_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_md_img {
-		animation: mSec02TextLeftIn 0.75s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02TextLeftIn 0.85s 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.m_sec02_desc {
@@ -1716,13 +1716,13 @@
 
 	.section_02.active .m_sec02_desc,
 	.section_02.m_sec02_play .m_sec02_desc {
-		animation: mSec02TextLeftIn 0.75s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02TextLeftIn 0.85s 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.m_sec02_map_box {
 		width: 100% !important;
 		max-width: 100% !important;
-		margin: 6px 0 0 !important;
+		margin: 18px 0 0 !important;
 		padding: 0 !important;
 		border-radius: 6px !important;
 		overflow: hidden !important;
@@ -1741,7 +1741,14 @@
 
 	.section_02.active .m_sec02_map_box,
 	.section_02.m_sec02_play .m_sec02_map_box {
-		animation: mSec02MapFullSmoothIn 1.15s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation: mSec02MapFullSmoothIn 1.35s 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+	}
+
+	.m_sec02_img {
+		display: block !important;
+		max-width: 100% !important;
+		height: auto !important;
+		object-fit: contain !important;
 	}
 
 	.m_sec02_top_img {
@@ -1765,14 +1772,6 @@
 	.m_sec02_md_img {
 		max-width: 295px !important;
 		margin: 0 auto 0 0 !important;
-	}
-
-	.m_sec02_map_img {
-		width: 100% !important;
-		max-width: 100% !important;
-		height: auto !important;
-		display: block !important;
-		margin: 0 !important;
 	}
 }
 
