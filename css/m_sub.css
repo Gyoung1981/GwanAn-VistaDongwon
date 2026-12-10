@@ -1562,6 +1562,7 @@
 	}
 
 	.section_02 {
+		background-color: #fff9f7 !important;
 		height: auto !important;
 		min-height: 0 !important;
 		max-height: none !important;
@@ -1584,8 +1585,9 @@
 		height: auto !important;
 		min-height: 0 !important;
 		max-height: none !important;
+		margin-top: 60px !important;
 		padding: 0 !important;
-		margin: 0 auto !important;
+		display: block !important;
 		overflow: visible !important;
 	}
 
@@ -1599,7 +1601,7 @@
 		height: auto !important;
 		min-height: 0 !important;
 		max-height: none !important;
-		padding: 20px 0 24px !important;
+		padding: 36px 20px 44px !important;
 		margin: 0 auto !important;
 		box-sizing: border-box !important;
 		overflow: visible !important;
@@ -1634,7 +1636,7 @@
 	@keyframes mSec02MdSlide {
 		0% {
 			opacity: 0;
-			transform: translate3d(-24px, 0, 0);
+			transform: translate3d(-20px, 0, 0);
 		}
 		100% {
 			opacity: 1;
@@ -1645,7 +1647,7 @@
 	@keyframes mSec02MapSlide {
 		0% {
 			opacity: 0;
-			transform: translate3d(32px, 0, 0);
+			transform: translate3d(0, 18px, 0);
 		}
 		100% {
 			opacity: 1;
@@ -1659,7 +1661,7 @@
 		align-items: flex-start !important;
 		text-align: left !important;
 		width: 100% !important;
-		padding: 0 16px !important;
+		padding: 0 !important;
 		box-sizing: border-box !important;
 		opacity: 1 !important;
 		transform: none !important;
@@ -1677,33 +1679,33 @@
 
 	.section_02.active .m_sec02_head .m_sec02_top_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_top_img {
-		animation: mSec02TextWipe 0.95s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02TextWipe 0.75s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_line,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_line {
-		animation: mSec02LineFade 0.75s 0.55s ease-out both;
+		animation: mSec02LineFade 0.6s 0.32s ease-out both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_subtop_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_subtop_img {
-		animation: mSec02MdSlide 0.9s 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02MdSlide 0.7s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.section_02.active .m_sec02_head .m_sec02_md_img,
 	.section_02.m_sec02_play .m_sec02_head .m_sec02_md_img {
-		animation: mSec02MdSlide 0.9s 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02MdSlide 0.7s 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.m_sec02_desc {
 		width: 100% !important;
-		margin: 12px 0 18px !important;
-		padding: 0 16px !important;
+		margin: 14px 0 22px !important;
+		padding: 0 !important;
 		box-sizing: border-box !important;
-		font-size: 13px !important;
+		font-size: 13.5px !important;
 		font-weight: 500 !important;
 		line-height: 1.55 !important;
-		letter-spacing: -0.03em !important;
+		letter-spacing: -0.02em !important;
 		color: #333333 !important;
 		text-align: left !important;
 		word-break: keep-all !important;
@@ -1711,22 +1713,22 @@
 
 	.section_02.active .m_sec02_desc,
 	.section_02.m_sec02_play .m_sec02_desc {
-		animation: mSec02MdSlide 0.9s 1.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02MdSlide 0.7s 0.92s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.m_sec02_map_box {
 		width: 100% !important;
 		max-width: 100% !important;
-		margin: 0 !important;
+		margin: 0 auto !important;
 		padding: 0 !important;
-		border-radius: 0 !important;
+		border-radius: 4px !important;
 		overflow: hidden !important;
 		box-sizing: border-box !important;
 	}
 
 	.section_02.active .m_sec02_map_box,
 	.section_02.m_sec02_play .m_sec02_map_box {
-		animation: mSec02MapSlide 1.0s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: mSec02MapSlide 0.8s 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
 	.m_sec02_img {
@@ -1737,32 +1739,35 @@
 	}
 
 	.m_sec02_top_img {
-		max-width: 210px !important;
+		max-width: 185px !important;
 		margin: 0 auto 0 0 !important;
 	}
 
 	.m_sec02_line {
 		display: block !important;
-		width: 24px !important;
-		height: 2px !important;
+		width: 28px !important;
+		height: 1.5px !important;
 		background-color: #990544 !important;
-		margin: 10px 0 12px !important;
+		margin: 14px 0 18px !important;
 	}
 
 	.m_sec02_subtop_img {
 		max-width: 295px !important;
-		margin: 0 auto 6px 0 !important;
+		margin: 0 auto 10px 0 !important;
 	}
 
 	.m_sec02_md_img {
-		max-width: 315px !important;
+		max-width: 295px !important;
 		margin: 0 auto 0 0 !important;
 	}
 
 	.m_sec02_map_img {
 		width: 100% !important;
 		max-width: 100% !important;
+		max-height: 310px !important;
 		height: auto !important;
+		object-fit: contain !important;
+		margin: 0 auto !important;
 		display: block !important;
 	}
 }
