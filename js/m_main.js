@@ -38,10 +38,16 @@
 			return;
 		}
 
-		// 서브페이지(m_sub_visual_wrap 존재)는 상단 히어로 배경이 어두우므로 light 유지
-		if (document.querySelector('.m_sub_visual_wrap')) {
-			header.classList.add('m-header-light');
-			header.classList.remove('m-header-dark');
+		var subHero = document.querySelector('.m_sub_hero');
+		if (subHero) {
+			// 오시는길 모바일 본문은 어두운 배경이 이어지므로 흰 아이콘 유지
+			var isDarkSubBody = !!document.querySelector('.m_loc_container');
+			var heroRect = subHero.getBoundingClientRect();
+			// 헤더 높이(60px) 여유를 두고 히어로 아래쪽 경계가 헤더 위로 올라가면 흰 배경 진입으로 간주
+			var isOverWhiteBody = !isDarkSubBody && heroRect.bottom <= 70;
+
+			header.classList.toggle('m-header-dark', isOverWhiteBody);
+			header.classList.toggle('m-header-light', !isOverWhiteBody);
 			return;
 		}
 
