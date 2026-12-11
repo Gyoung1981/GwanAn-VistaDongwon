@@ -134,37 +134,6 @@
 		text-indent: -9999px !important;
 	}
 
-	.m_header_btns {
-		position: fixed !important;
-		top: 18px !important;
-		right: 14px !important;
-		left: auto !important;
-		bottom: auto !important;
-		transform: none !important;
-		margin: 0 !important;
-		padding: 0 !important;
-		display: inline-flex !important;
-		align-items: center !important;
-		gap: 16px !important;
-		z-index: 10005 !important;
-	}
-
-	.m_header_btns .m_tel_btn {
-		display: inline-block !important;
-		width: 22px !important;
-		height: 24px !important;
-		background-color: transparent !important;
-		background-image: url('../img/m/m_tel_sub_img.png') !important;
-		background-size: contain !important;
-		background-position: center !important;
-		background-repeat: no-repeat !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-	}
-
 	.m_sub_visual_wrap {
 		display: block !important;
 		width: 100% !important;
@@ -1769,66 +1738,7 @@
 		z-index: 999990 !important;
 		transform: translateZ(0) !important;
 	}
-
-	header.header .m_header_btns {
-		position: fixed !important;
-		top: 18px !important;
-		right: 16px !important;
-		left: auto !important;
-		bottom: auto !important;
-		transform: translateZ(0) !important;
-		display: inline-flex !important;
-		align-items: center !important;
-		gap: 14px !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-		pointer-events: auto !important;
-		z-index: 999995 !important;
-	}
-
-	.m_header_btns .m_tel_btn {
-		display: inline-flex !important;
-		align-items: center !important;
-		justify-content: center !important;
-		width: 22px !important;
-		height: 24px !important;
-		background-color: transparent !important;
-		background-image: url('../img/m/m_tel_sub_img.png') !important;
-		background-size: contain !important;
-		background-position: center !important;
-		background-repeat: no-repeat !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-	}
 }
-@media screen and (max-width: 991px) {
-	.m_header_btns .m_menu_open_btn,
-	.m_header_btns .m_menu_btn {
-		display: inline-block !important;
-		width: 30px !important;
-		height: 24px !important;
-		padding: 0 !important;
-		border: 0 !important;
-		background-color: transparent !important;
-		background-image: url('../img/m/m_menu_btn_sub.png') !important;
-		background-size: contain !important;
-		background-repeat: no-repeat !important;
-		background-position: center !important;
-		cursor: pointer !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		overflow: hidden !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-		position: relative !important;
-		z-index: 999996 !important;
-	}
-}
-
 /* 모바일(991px 이하): 사업개요 기준으로 모든 서브페이지 히어로 밝기 통일 */
 @media screen and (max-width: 991px) {
 
@@ -2881,12 +2791,91 @@
 		pointer-events: none !important;
 	}
 }
-
+/* 모바일(991px 이하) 헤더 버튼 및 밝기별 아이콘 통합 */
 @media screen and (max-width: 991px) {
+	.m_header_btns {
+		position: fixed !important;
+		top: 18px !important;
+		right: 16px !important;
+		left: auto !important;
+		bottom: auto !important;
+		transform: translateZ(0) !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		gap: 14px !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+		pointer-events: auto !important;
+		z-index: 999995 !important;
+	}
+
+	/* 기본값: 어두운 배경 기준 밝은(_sub) 아이콘 */
+	.m_header_btns .m_tel_btn {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: 22px !important;
+		height: 24px !important;
+		background: transparent url('../img/m/m_tel_sub_img.png') center / contain no-repeat !important;
+		font-size: 0 !important;
+		line-height: 0 !important;
+		color: transparent !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+	}
+
+	.m_header_btns .m_menu_open_btn,
+	.m_header_btns .m_menu_btn {
+		position: relative !important;
+		z-index: 999996 !important;
+		display: inline-block !important;
+		width: 30px !important;
+		height: 24px !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: transparent url('../img/m/m_menu_btn_sub.png') center / contain no-repeat !important;
+		cursor: pointer !important;
+		font-size: 0 !important;
+		line-height: 0 !important;
+		color: transparent !important;
+		overflow: hidden !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+	}
+
+	/* 밝은 배경(m-header-dark)일 때 어두운 아이콘 */
+	header.header.m-header-dark .m_header_btns .m_tel_btn {
+		background-image: url('../img/m/m_tel_img.png') !important;
+	}
+
+	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
+	header.header.m-header-dark .m_header_btns .m_menu_btn {
+		background-image: url('../img/m/m_menu_btn.png') !important;
+	}
+
+	/* 어두운 배경(m-header-light, b, f)일 때 밝은(_sub) 아이콘 */
+	header.header.m-header-light .m_header_btns .m_tel_btn,
+	header.header.b .m_header_btns .m_tel_btn,
+	header.header.f .m_header_btns .m_tel_btn {
+		background-image: url('../img/m/m_tel_sub_img.png') !important;
+	}
+
+	header.header.m-header-light .m_header_btns .m_menu_open_btn,
+	header.header.m-header-light .m_header_btns .m_menu_btn,
+	header.header.b .m_header_btns .m_menu_open_btn,
+	header.header.b .m_header_btns .m_menu_btn,
+	header.header.f .m_header_btns .m_menu_open_btn,
+	header.header.f .m_header_btns .m_menu_btn {
+		background-image: url('../img/m/m_menu_btn_sub.png') !important;
+	}
+
+	/* 메뉴 서랍 열린 상태(X 닫기 버튼) */
 	body.m-nav-open .m_header_btns .m_menu_open_btn,
 	body.m-nav-open .m_header_btns .m_menu_btn,
-	body.m-nav-open .header.b .m_header_btns .m_menu_open_btn,
-	body.m-nav-open .header.f .m_header_btns .m_menu_open_btn,
+	body.m-nav-open header.header.b .m_header_btns .m_menu_open_btn,
+	body.m-nav-open header.header.f .m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_open_btn.is-open,
 	.m_header_btns .m_menu_btn.is-open {
 		position: relative !important;
@@ -2908,37 +2897,11 @@
 
 	body.m-nav-open .m_header_btns .m_menu_open_btn::after,
 	body.m-nav-open .m_header_btns .m_menu_btn::after,
-	body.m-nav-open .header.b .m_header_btns .m_menu_open_btn::after,
-	body.m-nav-open .header.f .m_header_btns .m_menu_open_btn::after,
+	body.m-nav-open header.header.b .m_header_btns .m_menu_open_btn::after,
+	body.m-nav-open header.header.f .m_header_btns .m_menu_open_btn::after,
 	.m_header_btns .m_menu_open_btn.is-open::after,
 	.m_header_btns .m_menu_btn.is-open::after {
 		content: none !important;
 		display: none !important;
-	}
-}
-
-@media screen and (max-width: 991px) {
-	header.header.m-header-dark .m_header_btns .m_tel_btn {
-		background-image: url('../img/m/m_tel_img.png') !important;
-	}
-
-	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
-	header.header.m-header-dark .m_header_btns .m_menu_btn {
-		background-image: url('../img/m/m_menu_btn.png') !important;
-	}
-
-	header.header.m-header-light .m_header_btns .m_tel_btn,
-	header.header.b .m_header_btns .m_tel_btn,
-	header.header.f .m_header_btns .m_tel_btn {
-		background-image: url('../img/m/m_tel_sub_img.png') !important;
-	}
-
-	header.header.m-header-light .m_header_btns .m_menu_open_btn,
-	header.header.m-header-light .m_header_btns .m_menu_btn,
-	header.header.b .m_header_btns .m_menu_open_btn,
-	header.header.b .m_header_btns .m_menu_btn,
-	header.header.f .m_header_btns .m_menu_open_btn,
-	header.header.f .m_header_btns .m_menu_btn {
-		background-image: url('../img/m/m_menu_btn_sub.png') !important;
 	}
 }
