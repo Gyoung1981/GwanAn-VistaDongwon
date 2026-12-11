@@ -30,51 +30,47 @@
 	}
 
 	function syncMobileHeaderTone() {
-		var header = document.querySelector('header.header');
-		if (!header) return;
+	var header = document.querySelector('header.header');
+	if (!header) return;
 
-		if (!isMobile()) {
-			header.classList.remove('m-header-light', 'm-header-dark');
-			return;
-		}
-
-		var subHero = document.querySelector('.m_sub_hero');
-		if (subHero) {
-			// 오시는길 모바일 본문은 어두운 배경이 이어지므로 흰 아이콘 유지
-			var isDarkSubBody = !!document.querySelector('.m_loc_container');
-			var heroRect = subHero.getBoundingClientRect();
-			// 헤더 높이(60px) 여유를 두고 히어로 아래쪽 경계가 헤더 위로 올라가면 흰 배경 진입으로 간주
-			var isOverWhiteBody = !isDarkSubBody && heroRect.bottom <= 70;
-
-			header.classList.toggle('m-header-dark', isOverWhiteBody);
-			header.classList.toggle('m-header-light', !isOverWhiteBody);
-			return;
-		}
-
-		var sections = document.querySelectorAll('#fullpage .section');
-		if (!sections.length) return;
-
-		var probeY = 100;
-		var current = sections[0];
-		for (var i = 0; i < sections.length; i++) {
-			var rect = sections[i].getBoundingClientRect();
-			if (rect.top <= probeY && rect.bottom > 40) {
-				current = sections[i];
-				break;
-			}
-			if (rect.top <= probeY) {
-				current = sections[i];
-			}
-		}
-
-		// 밝은 배경: section_02, section_06 / 어두운 배경: section_01, section_03, section_04, section_05
-		var isDarkTone =
-			current.classList.contains('section_02') ||
-			current.classList.contains('section_06');
-
-		header.classList.toggle('m-header-dark', isDarkTone);
-		header.classList.toggle('m-header-light', !isDarkTone);
+	if (!isMobile()) {
+		header.classList.remove('m-header-light', 'm-header-dark');
+		return;
 	}
+
+	var subHero = document.querySelector('.m_sub_hero');
+	if (subHero) {
+		var isDarkSubBody = !!document.querySelector('.m_loc_container');
+		var heroRect = subHero.getBoundingClientRect();
+		var isLightBody = !isDarkSubBody && heroRect.bottom <= 70;
+
+		header.classList.toggle('m-header-light', isLightBody);
+		header.classList.toggle('m-header-dark', !isLightBody);
+		return;
+	}
+
+	var sections = document.querySelectorAll('#fullpage .section');
+	if (!sections.length) return;
+
+	var probeY = 100;
+	var current = sections[0];
+	for (var i = 0; i < sections.length; i++) {
+		var rect = sections[i].getBoundingClientRect();
+		if (rect.top <= probeY && rect.bottom > 40) {
+			current = sections[i];
+			break;
+		}
+		if (rect.top <= probeY) {
+			current = sections[i];
+		}
+	}
+
+	// 밝은 배경: section_02 (m-header-light) / 어두운 배경: 나머지 섹션 (m-header-dark)
+	var isLightTone = current.classList.contains('section_02');
+
+	header.classList.toggle('m-header-light', isLightTone);
+	header.classList.toggle('m-header-dark', !isLightTone);
+}
 
 	function checkSectionsInView() {
 		syncMobileHeaderTone();
@@ -107,6 +103,7 @@
 	});
 
 	window.addEventListener('scroll', checkSectionsInView, { passive: true });
+	window.addEventListener('touchend', checkSectionsInView, { passive: true });
 	window.addEventListener('resize', checkSectionsInView);
 
 	window.mSection02Motion = {

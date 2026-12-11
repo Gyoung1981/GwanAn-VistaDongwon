@@ -2799,71 +2799,62 @@
 		right: 16px !important;
 		left: auto !important;
 		bottom: auto !important;
-		transform: translateZ(0) !important;
-		margin: 0 !important;
-		padding: 0 !important;
 		display: inline-flex !important;
 		align-items: center !important;
 		gap: 14px !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-		pointer-events: auto !important;
+		margin: 0 !important;
+		padding: 0 !important;
 		z-index: 999995 !important;
+		transform: translateZ(0);
 	}
 
-	/* 기본값: 어두운 배경 기준 밝은(_sub) 아이콘 */
+	/* 기본값(어두운 배경 기준): 밝은(_sub) 아이콘 */
 	.m_header_btns .m_tel_btn {
-		display: inline-flex !important;
-		align-items: center !important;
-		justify-content: center !important;
-		width: 22px !important;
-		height: 24px !important;
+		display: inline-block;
+		width: 22px;
+		height: 24px;
 		background: transparent url('../img/m/m_tel_sub_img.png') center / contain no-repeat !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		visibility: visible !important;
-		opacity: 1 !important;
+		font-size: 0;
+		line-height: 0;
+		color: transparent;
 	}
 
 	.m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_btn {
-		position: relative !important;
-		z-index: 999996 !important;
-		display: inline-block !important;
-		width: 30px !important;
-		height: 24px !important;
-		padding: 0 !important;
-		border: 0 !important;
+		position: relative;
+		z-index: 999996;
+		display: inline-block;
+		width: 30px;
+		height: 24px;
+		padding: 0;
+		border: 0;
 		background: transparent url('../img/m/m_menu_btn_sub.png') center / contain no-repeat !important;
-		cursor: pointer !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		overflow: hidden !important;
-		visibility: visible !important;
-		opacity: 1 !important;
+		cursor: pointer;
+		font-size: 0;
+		line-height: 0;
+		color: transparent;
+		overflow: hidden;
 	}
 
-	/* 밝은 배경(m-header-dark)일 때 어두운 아이콘 */
-	header.header.m-header-dark .m_header_btns .m_tel_btn {
+	/* 밝은 배경(m-header-light): 어두운 아이콘 */
+	header.header.m-header-light .m_header_btns .m_tel_btn {
 		background-image: url('../img/m/m_tel_img.png') !important;
 	}
 
-	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
-	header.header.m-header-dark .m_header_btns .m_menu_btn {
+	header.header.m-header-light .m_header_btns .m_menu_open_btn,
+	header.header.m-header-light .m_header_btns .m_menu_btn {
 		background-image: url('../img/m/m_menu_btn.png') !important;
 	}
 
-	/* 어두운 배경(m-header-light, b, f)일 때 밝은(_sub) 아이콘 */
-	header.header.m-header-light .m_header_btns .m_tel_btn,
+	/* 어두운 배경(m-header-dark, b, f): 밝은(_sub) 아이콘 */
+	header.header.m-header-dark .m_header_btns .m_tel_btn,
 	header.header.b .m_header_btns .m_tel_btn,
 	header.header.f .m_header_btns .m_tel_btn {
 		background-image: url('../img/m/m_tel_sub_img.png') !important;
 	}
 
-	header.header.m-header-light .m_header_btns .m_menu_open_btn,
-	header.header.m-header-light .m_header_btns .m_menu_btn,
+	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
+	header.header.m-header-dark .m_header_btns .m_menu_btn,
 	header.header.b .m_header_btns .m_menu_open_btn,
 	header.header.b .m_header_btns .m_menu_btn,
 	header.header.f .m_header_btns .m_menu_open_btn,
@@ -2874,34 +2865,19 @@
 	/* 메뉴 서랍 열린 상태(X 닫기 버튼) */
 	body.m-nav-open .m_header_btns .m_menu_open_btn,
 	body.m-nav-open .m_header_btns .m_menu_btn,
-	body.m-nav-open header.header.b .m_header_btns .m_menu_open_btn,
-	body.m-nav-open header.header.f .m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_open_btn.is-open,
 	.m_header_btns .m_menu_btn.is-open {
-		position: relative !important;
-		width: 30px !important;
-		height: 30px !important;
-		background-color: transparent !important;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cline x1='5' y1='5' x2='31' y2='31' stroke='%23ffffff' stroke-width='2.0' stroke-linecap='round'/%3E%3Cline x1='31' y1='5' x2='5' y2='31' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") !important;
-		background-size: 26px 26px !important;
-		background-position: center center !important;
-		background-repeat: no-repeat !important;
-		filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)) !important;
-		font-size: 0 !important;
-		line-height: 0 !important;
-		color: transparent !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-		overflow: visible !important;
+		width: 30px;
+		height: 30px;
+		background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cline x1='5' y1='5' x2='31' y2='31' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='31' y1='5' x2='5' y2='31' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 26px 26px no-repeat !important;
+		filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+		overflow: visible;
 	}
 
 	body.m-nav-open .m_header_btns .m_menu_open_btn::after,
 	body.m-nav-open .m_header_btns .m_menu_btn::after,
-	body.m-nav-open header.header.b .m_header_btns .m_menu_open_btn::after,
-	body.m-nav-open header.header.f .m_header_btns .m_menu_open_btn::after,
 	.m_header_btns .m_menu_open_btn.is-open::after,
 	.m_header_btns .m_menu_btn.is-open::after {
 		content: none !important;
-		display: none !important;
 	}
 }
