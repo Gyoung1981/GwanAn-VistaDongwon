@@ -65,7 +65,7 @@
 			}
 		}
 
-		// 밝은 배경: section_02 -> m-header-light / 어두운 배경: 그 외 -> m-header-dark
+		// 밝은 배경: section_02 -> m-header-light / 어두운 배경: 01, 03, 04, 05, 06, footer -> m-header-dark
 		var isLightTone = current.classList.contains('section_02');
 		header.classList.toggle('m-header-light', isLightTone);
 		header.classList.toggle('m-header-dark', !isLightTone);
@@ -77,8 +77,12 @@
 			return;
 		}
 		checkSectionsInView();
-		setTimeout(syncMobileHeaderTone, 150);
-		setTimeout(syncMobileHeaderTone, 750);
+		setTimeout(syncMobileHeaderSyncTone, 150);
+		setTimeout(syncMobileHeaderSyncTone, 750);
+	}
+
+	function syncMobileHeaderSyncTone() {
+		syncMobileHeaderTone();
 	}
 
 	function checkSectionsInView() {
