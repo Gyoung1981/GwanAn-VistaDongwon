@@ -30,47 +30,56 @@
 	}
 
 	function syncMobileHeaderTone() {
-	var header = document.querySelector('header.header');
-	if (!header) return;
+		var header = document.querySelector('header.header');
+		if (!header) return;
 
-	if (!isMobile()) {
-		header.classList.remove('m-header-light', 'm-header-dark');
-		return;
-	}
-
-	var subHero = document.querySelector('.m_sub_hero');
-	if (subHero) {
-		var isDarkSubBody = !!document.querySelector('.m_loc_container');
-		var heroRect = subHero.getBoundingClientRect();
-		var isLightBody = !isDarkSubBody && heroRect.bottom <= 70;
-
-		header.classList.toggle('m-header-light', isLightBody);
-		header.classList.toggle('m-header-dark', !isLightBody);
-		return;
-	}
-
-	var sections = document.querySelectorAll('#fullpage .section');
-	if (!sections.length) return;
-
-	var probeY = 100;
-	var current = sections[0];
-	for (var i = 0; i < sections.length; i++) {
-		var rect = sections[i].getBoundingClientRect();
-		if (rect.top <= probeY && rect.bottom > 40) {
-			current = sections[i];
-			break;
+		// PC(992px 이상)는 모바일 헤더 클래스 제거 후 즉시 종료(PC 간섭 차단)
+		if (!isMobile()) {
+			header.classList.remove('m-header-light', 'm-header-dark');
+			return;
 		}
-		if (rect.top <= probeY) {
-			current = sections[i];
+
+		// 서브페이지: 히어로가 헤더 위로 올라가 흰 본문이 보이면 light, 그 외 dark
+		var subHero = document.querySelector('.m_sub_hero');
+		if (subHero) {
+			var isDarkSubBody = !!document.querySelector('.m_loc_container');
+			var isLightBody = !isDarkSubBody && subHero.getBoundingClientRect().bottom <= 70;
+			header.classList.toggle('m-header-light', isLightBody);
+			header.classList.toggle('m-header-dark', !isLightBody);
+			return;
 		}
+
+		// 메인 fullpage: 헤더 기준선(100px)에 걸친 현재 섹션 판별
+		var sections = document.querySelectorAll('#fullpage .section');
+		if (!sections.length) return;
+
+		var current = sections[0];
+		for (var i = 0; i < sections.length; i++) {
+			var rect = sections[i].getBoundingClientRect();
+			if (rect.top <= 100 && rect.bottom > 40) {
+				current = sections[i];
+				break;
+			}
+			if (rect.top <= 100) {
+				current = sections[i];
+			}
+		}
+
+		// 밝은 배경: section_02 -> m-header-light / 어두운 배경: 그 외 -> m-header-dark
+		var isLightTone = current.classList.contains('section_02');
+		header.classList.toggle('m-header-light', isLightTone);
+		header.classList.toggle('m-header-dark', !isLightTone);
 	}
 
-	// 밝은 배경: section_02 (m-header-light) / 어두운 배경: 나머지 섹션 (m-header-dark)
-	var isLightTone = current.classList.contains('section_02');
-
-	header.classList.toggle('m-header-light', isLightTone);
-	header.classList.toggle('m-header-dark', !isLightTone);
-}
+	function scheduleMobileHeaderSync() {
+		if (!isMobile()) {
+			syncMobileHeaderTone();
+			return;
+		}
+		checkSectionsInView();
+		setTimeout(syncMobileHeaderTone, 150);
+		setTimeout(syncMobileHeaderTone, 750);
+	}
 
 	function checkSectionsInView() {
 		syncMobileHeaderTone();
@@ -98,26 +107,10 @@
 		}
 	}
 
-	document.addEventListener('DOMContentLoaded', function () {
-		checkSectionsInView();
-	});
-
-	window.addEventListener('scroll', checkSectionsInView, { passive: true });
-	window.addEventListener('touchend', checkSectionsInView, { passive: true });
+	document.addEventListener('DOMContentLoaded', scheduleMobileHeaderSync);
+	window.addEventListener('scroll', scheduleMobileHeaderSync, { passive: true });
+	window.addEventListener('touchend', scheduleMobileHeaderSync, { passive: true });
 	window.addEventListener('resize', checkSectionsInView);
-
-	window.mSection02Motion = {
-		play: playMobileSec02,
-		reset: resetMobileSec02,
-		check: checkSectionsInView
-	};
-
-	window.mSection06Motion = {
-		play: playMobileSec06,
-		reset: resetMobileSec06,
-		check: checkSectionsInView
-	};
-})();
 
 $(function () {
 	var totalSlides = 6;
