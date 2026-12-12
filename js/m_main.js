@@ -65,8 +65,10 @@
 			}
 		}
 
-		// 밝은 배경: section_02 -> m-header-light / 어두운 배경: 그 외 -> m-header-dark
-		var isLightTone = current.classList.contains('section_02');
+		// 밝은 배경: section_02, section_06 -> m-header-light / 어두운 배경: 그 외 -> m-header-dark
+		var isLightTone =
+			current.classList.contains('section_02') ||
+			current.classList.contains('section_06');
 		header.classList.toggle('m-header-light', isLightTone);
 		header.classList.toggle('m-header-dark', !isLightTone);
 	}
