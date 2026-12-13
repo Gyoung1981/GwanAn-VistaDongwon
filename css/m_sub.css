@@ -1514,32 +1514,14 @@
 
 	.section_02 {
 		background-color: #ffffff !important;
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
-		overflow: visible !important;
-		scroll-margin-top: 60px;
-	}
-
-	.section_02 .fp-tableCell {
-		display: block !important;
-		vertical-align: top !important;
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
-		overflow: visible !important;
 	}
 
 	.section_02 .row {
 		width: 100% !important;
 		max-width: 100% !important;
-		height: auto !important;
-		min-height: 0 !important;
-		max-height: none !important;
 		margin-top: 60px !important;
 		padding: 0 !important;
 		display: block !important;
-		overflow: visible !important;
 	}
 
 	.m_sec02_wrap {
@@ -2838,19 +2820,19 @@
 
 	/* 밝은 배경(m-header-light): 어두운 아이콘 */
 	header.header.m-header-light .m_header_btns .m_tel_btn {
-		background-image: url('../img/m/m_tel_img.png') !important;
+		background: transparent url('../img/m/m_tel_img.png') center / contain no-repeat !important;
 	}
 
 	header.header.m-header-light .m_header_btns .m_menu_open_btn,
 	header.header.m-header-light .m_header_btns .m_menu_btn {
-		background-image: url('../img/m/m_menu_btn.png') !important;
+		background: transparent url('../img/m/m_menu_btn.png') center / contain no-repeat !important;
 	}
 
 	/* 어두운 배경(m-header-dark, b, f): 밝은(_sub) 아이콘 */
 	header.header.m-header-dark .m_header_btns .m_tel_btn,
 	header.header.b .m_header_btns .m_tel_btn,
 	header.header.f .m_header_btns .m_tel_btn {
-		background-image: url('../img/m/m_tel_sub_img.png') !important;
+		background: transparent url('../img/m/m_tel_sub_img.png') center / contain no-repeat !important;
 	}
 
 	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
@@ -2859,7 +2841,7 @@
 	header.header.b .m_header_btns .m_menu_btn,
 	header.header.f .m_header_btns .m_menu_open_btn,
 	header.header.f .m_header_btns .m_menu_btn {
-		background-image: url('../img/m/m_menu_btn_sub.png') !important;
+		background: transparent url('../img/m/m_menu_btn_sub.png') center / contain no-repeat !important;
 	}
 
 	/* 메뉴 서랍 열린 상태(X 닫기 버튼) */
