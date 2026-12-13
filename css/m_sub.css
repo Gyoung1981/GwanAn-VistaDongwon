@@ -2811,60 +2811,73 @@
 	}
 
 	.m_header_btns .m_burger_box {
-		position: relative;
-		display: block;
-		width: 22px;
-		height: 16px;
-		pointer-events: none;
+		position: relative !important;
+		display: block !important;
+		width: 22px !important;
+		height: 16px !important;
+		pointer-events: none !important;
 	}
 
 	.m_header_btns .m_burger_line {
-		position: absolute;
-		left: 0;
-		width: 100%;
-		height: 2px;
-		border-radius: 2px;
-		background-color: #ffffff;
-		transform-origin: center;
+		position: absolute !important;
+		left: 0 !important;
+		width: 100% !important;
+		height: 2px !important;
+		border-radius: 2px !important;
+		background-color: #ffffff !important;
+		transform: none !important;
+		transform-origin: 50% 50% !important;
 		transition:
-			transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
 			opacity 0.2s ease,
-			top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-			background-color 0.25s ease;
+			top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 0.25s ease !important;
 	}
 
-	.m_header_btns .m_burger_line:nth-child(1) { top: 0; }
-	.m_header_btns .m_burger_line:nth-child(2) { top: 7px; }
-	.m_header_btns .m_burger_line:nth-child(3) { top: 14px; }
+	.m_header_btns .m_burger_line:nth-child(1) {
+		top: 0 !important;
+		opacity: 1 !important;
+	}
+
+	.m_header_btns .m_burger_line:nth-child(2) {
+		top: 7px !important;
+		opacity: 1 !important;
+	}
+
+	.m_header_btns .m_burger_line:nth-child(3) {
+		top: 14px !important;
+		opacity: 1 !important;
+	}
 
 	header.header.m-header-light:not(.m-nav-open) .m_header_btns .m_burger_line {
-		background-color: #11243a;
+		background-color: #11243a !important;
 	}
 
 	body.m-nav-open .m_header_btns .m_burger_line,
 	.m_header_btns .m_menu_open_btn.is-open .m_burger_line,
 	.m_header_btns .m_menu_btn.is-open .m_burger_line {
-		background-color: #ffffff;
+		background-color: #ffffff !important;
 	}
 
 	body.m-nav-open .m_header_btns .m_burger_line:nth-child(1),
 	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(1),
 	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(1) {
-		top: 7px;
-		transform: rotate(45deg);
+		top: 7px !important;
+		transform: rotate(45deg) !important;
 	}
 
 	body.m-nav-open .m_header_btns .m_burger_line:nth-child(2),
 	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(2),
 	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(2) {
-		opacity: 0;
-		transform: scaleX(0.2);
+		top: 7px !important;
+		opacity: 0 !important;
+		transform: scaleX(0.2) !important;
 	}
 
 	body.m-nav-open .m_header_btns .m_burger_line:nth-child(3),
 	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(3),
 	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(3) {
-		top: 7px;
-		transform: rotate(-45deg);
+		top: 7px !important;
+		transform: rotate(-45deg) !important;
 	}
 }
