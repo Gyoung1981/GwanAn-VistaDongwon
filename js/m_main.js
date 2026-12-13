@@ -1,4 +1,7 @@
 (function () {
+	var isSyncing = false;
+	var rafId = null;
+
 	function isMobile() {
 		return window.innerWidth <= 991;
 	}
@@ -6,26 +9,26 @@
 	function playMobileSec02() {
 		if (!isMobile()) return;
 		var sec02 = document.querySelector('.section_02');
-		if (!sec02) return;
+		if (!sec02 || sec02.classList.contains('m_sec02_play')) return;
 		sec02.classList.add('m_sec02_play');
 	}
 
 	function resetMobileSec02() {
 		var sec02 = document.querySelector('.section_02');
-		if (!sec02) return;
+		if (!sec02 || !sec02.classList.contains('m_sec02_play')) return;
 		sec02.classList.remove('m_sec02_play');
 	}
 
 	function playMobileSec06() {
 		if (!isMobile()) return;
 		var sec06 = document.querySelector('.section_06');
-		if (!sec06) return;
+		if (!sec06 || sec06.classList.contains('m_sec06_play')) return;
 		sec06.classList.add('m_sec06_play');
 	}
 
 	function resetMobileSec06() {
 		var sec06 = document.querySelector('.section_06');
-		if (!sec06) return;
+		if (!sec06 || !sec06.classList.contains('m_sec06_play')) return;
 		sec06.classList.remove('m_sec06_play');
 	}
 
@@ -62,54 +65,68 @@
 			}
 		}
 
-		// 밝은 배경: section_02 -> m-header-light / 어두운 배경: 01, 03, 04, 05, 06, footer -> m-header-dark
 		var isLightTone = current.classList.contains('section_02');
 		header.classList.toggle('m-header-light', isLightTone);
 		header.classList.toggle('m-header-dark', !isLightTone);
 	}
 
-	function scheduleMobileHeaderSync() {
-		if (!isMobile()) {
+	function checkSectionsInView() {
+		if (isSyncing) return;
+		isSyncing = true;
+
+		try {
 			syncMobileHeaderTone();
-			return;
+			if (!isMobile()) {
+				resetMobileSec02();
+				resetMobileSec06();
+				return;
+			}
+			var vh = window.innerHeight || document.documentElement.clientHeight;
+
+			var sec02 = document.querySelector('.section_02');
+			if (sec02 && !sec02.classList.contains('m_sec02_play')) {
+				var rect02 = sec02.getBoundingClientRect();
+				if (sec02.classList.contains('active') || (rect02.top < vh * 0.78 && rect02.bottom > vh * 0.15)) {
+					sec02.classList.add('m_sec02_play');
+				}
+			}
+
+			var sec06 = document.querySelector('.section_06');
+			if (sec06 && !sec06.classList.contains('m_sec06_play')) {
+				var rect06 = sec06.getBoundingClientRect();
+				if (sec06.classList.contains('active') || (rect06.top < vh * 0.85 && rect06.bottom > vh * 0.1)) {
+					sec06.classList.add('m_sec06_play');
+				}
+			}
+		} finally {
+			isSyncing = false;
 		}
-		checkSectionsInView();
-		setTimeout(syncMobileHeaderTone, 150);
-		setTimeout(syncMobileHeaderTone, 750);
 	}
 
-	function checkSectionsInView() {
-		syncMobileHeaderTone();
-		if (!isMobile()) {
-			resetMobileSec02();
-			resetMobileSec06();
-			return;
-		}
-		var vh = window.innerHeight || document.documentElement.clientHeight;
-
-		var sec02 = document.querySelector('.section_02');
-		if (sec02) {
-			var rect02 = sec02.getBoundingClientRect();
-			if (rect02.top < vh * 0.78 && rect02.bottom > vh * 0.15) {
-				sec02.classList.add('m_sec02_play');
-			}
-		}
-
-		var sec06 = document.querySelector('.section_06');
-		if (sec06) {
-			var rect06 = sec06.getBoundingClientRect();
-			if (sec06.classList.contains('active') || (rect06.top < vh * 0.85 && rect06.bottom > vh * 0.1)) {
-				sec06.classList.add('m_sec06_play');
-			}
-		}
+	function scheduleMobileHeaderSync() {
+		if (rafId) return;
+		rafId = requestAnimationFrame(function () {
+			rafId = null;
+			checkSectionsInView();
+		});
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
 		scheduleMobileHeaderSync();
 
 		if (typeof MutationObserver === 'function') {
-			var observer = new MutationObserver(function () {
-				scheduleMobileHeaderSync();
+			var observer = new MutationObserver(function (mutations) {
+				if (isSyncing) return;
+				for (var i = 0; i < mutations.length; i++) {
+					var target = mutations[i].target;
+					if (target && target.classList && (
+						target.classList.contains('section') ||
+						target === document.body
+					)) {
+						scheduleMobileHeaderSync();
+						break;
+					}
+				}
 			});
 			observer.observe(document.body, {
 				attributes: true,
@@ -128,7 +145,7 @@
 
 	window.addEventListener('scroll', scheduleMobileHeaderSync, { passive: true });
 	window.addEventListener('touchend', scheduleMobileHeaderSync, { passive: true });
-	window.addEventListener('resize', checkSectionsInView);
+	window.addEventListener('resize', scheduleMobileHeaderSync);
 
 	window.mSection02Motion = {
 		play: playMobileSec02,
