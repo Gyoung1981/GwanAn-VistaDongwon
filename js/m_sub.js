@@ -10,13 +10,38 @@
 		return window.innerWidth <= 991;
 	}
 
+	function ensureBurgerLines(btn) {
+		if (!btn || btn.querySelector('.m_burger_box')) return;
+		var box = document.createElement('span');
+		box.className = 'm_burger_box';
+		box.setAttribute('aria-hidden', 'true');
+		for (var i = 0; i < 3; i++) {
+			var line = document.createElement('span');
+			line.className = 'm_burger_line';
+			box.appendChild(line);
+		}
+		btn.insertBefore(box, btn.firstChild);
+	}
+
 	function syncMenuButtons(isOpen) {
 		var btns = document.querySelectorAll('.m_menu_open_btn, .m_menu_btn');
 		btns.forEach(function (btn) {
+			ensureBurgerLines(btn);
 			btn.classList.toggle('is-open', isOpen);
 			btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 			btn.setAttribute('aria-label', isOpen ? '메뉴닫기' : '메뉴열기');
 		});
+	}
+
+	function syncDrawerHeaderTone(isOpen) {
+		var header = document.querySelector('header.header');
+		if (!header || !isMobile()) return;
+		if (isOpen) {
+			header.classList.remove('m-header-light');
+			header.classList.add('m-header-dark');
+		} else if (window.mSection02Motion && typeof window.mSection02Motion.check === 'function') {
+			window.mSection02Motion.check();
+		}
 	}
 
 	function openDrawer() {
@@ -26,6 +51,7 @@
 		drawer.setAttribute('aria-hidden', 'false');
 		document.body.classList.add('m-nav-open');
 		syncMenuButtons(true);
+		syncDrawerHeaderTone(true);
 		document.documentElement.style.overflow = 'hidden';
 		document.body.style.overflow = 'hidden';
 	}
@@ -37,15 +63,22 @@
 		drawer.setAttribute('aria-hidden', 'true');
 		document.body.classList.remove('m-nav-open');
 		syncMenuButtons(false);
+		syncDrawerHeaderTone(false);
 		document.documentElement.style.overflow = '';
 		document.body.style.overflow = '';
 	}
 
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', syncLogoLinks);
-	} else {
+	function initMobileNavUI() {
 		syncLogoLinks();
+		syncMenuButtons(document.body.classList.contains('m-nav-open'));
 	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initMobileNavUI);
+	} else {
+		initMobileNavUI();
+	}
+	window.addEventListener('resize', initMobileNavUI);
 
 	document.addEventListener('click', function (e) {
 		var target = e.target;
@@ -65,7 +98,7 @@
 
 		if (!isMobile()) return;
 
-		// 1) 햄버거 메뉴 열기 버튼
+		// 1) 상단 햄버거/X 버튼 토글
 		var openBtn = target.closest('.m_menu_open_btn, .m_menu_btn');
 		if (openBtn) {
 			e.preventDefault();
@@ -79,7 +112,7 @@
 			return;
 		}
 
-		// 2) 서랍 닫기 버튼
+		// 2) 서랍 내부 닫기 버튼(중복 제거 시 숨김 처리되더라도 안전하게 유지)
 		var closeBtn = target.closest('#mNavCloseBtn, .m_nav_close');
 		if (closeBtn) {
 			e.preventDefault();
@@ -88,7 +121,7 @@
 			return;
 		}
 
-		// 3) 서랍 내 1차 메뉴(사업안내, 단지안내 등) 아코디언 토글
+		// 3) 서랍 내 1차 메뉴 아코디언 토글
 		var depth1Btn = target.closest('#mNavDrawer .m_nav_item.has-sub > .m_nav_depth1');
 		if (depth1Btn) {
 			e.preventDefault();
@@ -112,14 +145,13 @@
 			return;
 		}
 
-		// 4) 서랍 내 실제 링크(<a>) 클릭 시 기존 스크립트 간섭 없이 페이지 이동
+		// 4) 서랍 내 링크 클릭 시 서랍만 닫고 기본 이동
 		var navLink = target.closest('#mNavDrawer a[href]');
 		if (navLink) {
 			var href = navLink.getAttribute('href');
 			if (href && href !== '#' && !href.toLowerCase().startsWith('javascript:')) {
 				e.stopPropagation();
 				closeDrawer();
-				window.location.href = href;
 			}
 			return;
 		}

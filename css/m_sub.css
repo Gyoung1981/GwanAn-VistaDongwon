@@ -601,25 +601,6 @@
 		text-align: center;
 		text-decoration: none;
 	}
-
-	.pc_brand_img {
-		display: none !important;
-		visibility: hidden !important;
-		opacity: 0 !important;
-	}
-
-	.m_brand_img {
-		display: block !important;
-		visibility: visible !important;
-		opacity: 1 !important;
-		width: 100% !important;
-		max-width: 100% !important;
-		height: auto !important;
-		margin: 0 !important;
-		padding: 0 !important;
-		border: 0 !important;
-		box-sizing: border-box !important;
-	}
 }
 
 @media screen and (min-width: 992px) {
@@ -856,11 +837,6 @@
 
 	.m_loc_kakao::before {
 		background-image: url('../img/main/section06_kakao_icon.png') !important;
-	}
-
-	/* 서브페이지 하단 면책 문구가 광안대교를 가리지 않도록 오시는길 모바일에서는 숨김 */
-	body .container.m_loc_container .row .sub_f {
-		display: none !important;
 	}
 
 	@keyframes mLocHeadSoftIn {
@@ -1743,13 +1719,8 @@
 }
 
 @media screen and (max-width: 991px) {
-	/* PC(992px 이상)에서 모바일 섹션3 숨김용 기본값은 미디어쿼리 밖 상단에 두셔도 됩니다 */
-	.section_03 .pc_sec03_box,
+		.section_03 .pc_sec03_box,
 	.section_03 .fx__ {
-		display: none !important;
-	}
-
-	.section_03 .pc_sec03_box {
 		display: none !important;
 	}
 
@@ -1904,13 +1875,8 @@
 }
 
 @media screen and (max-width: 991px) {
-	/* PC(992px 이상)에서 모바일 섹션3 숨김용 기본값은 미디어쿼리 밖 상단에 두셔도 됩니다 */
 	.section_04 .pc_sec04_box,
 	.section_04 .fx__ {
-		display: none !important;
-	}
-	/* PC(992px 이상)에서 모바일 섹션4 숨김용 기본값은 미디어쿼리 밖 상단에 두셔도 됩니다 */
-	.section_04 .pc_sec04_box {
 		display: none !important;
 	}
 
@@ -2096,7 +2062,7 @@
 
 /* 모바일(991px 이하) 섹션5 스타일 및 애니메이션 */
 @media screen and (max-width: 991px) {
-	@media screen and (max-width: 991px) {
+
 	.section_05 .pc_sec05_box {
 		display: none !important;
 	}
@@ -2109,10 +2075,6 @@
 
 	.section_05 {
 		background-color: #0b0b0c !important;
-	}
-
-	.m_sec04_wrap {
-		padding: 24px 20px 24px !important;
 	}
 
 	.section_05 .row {
@@ -2431,8 +2393,6 @@
 
 /* PC(992px 이상)에서 모바일 섹션6 숨김 */
 @media screen and (min-width: 992px) {
-	.m_header_btns,
-.m_sub_visual_wrap,
 .m_biz_overview_wrap,
 .m_nav_drawer,
 .m_sec06_wrap {
@@ -2688,12 +2648,6 @@
 	}
 }
 
-@media screen and (min-width: 992px) {
-	.m_sub_visit_fixed {
-		display: none !important;
-	}
-}
-
 /* PC(992px 이상): 모바일 서브페이지 방문예약 배너 숨김 */
 @media screen and (min-width: 992px) {
 	.m_sub_visit_fixed,
@@ -2773,93 +2727,144 @@
 		pointer-events: none !important;
 	}
 }
-/* 모바일(991px 이하) 헤더 버튼 및 밝기별 아이콘 통합 */
+/* 서랍 내부 닫기 버튼 중복 제거: 상단 고정 X 버튼으로 통일 */
+@media screen and (max-width: 991px) {
+	.m_nav_drawer #mNavCloseBtn,
+	.m_nav_drawer .m_nav_close {
+		display: none !important;
+	}
+
+	.m_nav_drawer .m_nav_inner {
+		padding-top: 56px;
+	}
+}
+
+/* 모바일(991px 이하) 헤더 버튼 위치·간격·밝기별 아이콘·X 애니메이션 통합 관리 */
 @media screen and (max-width: 991px) {
 	.m_header_btns {
 		position: fixed !important;
-		top: 18px !important;
+		top: 16px !important;
 		right: 16px !important;
 		left: auto !important;
 		bottom: auto !important;
 		display: inline-flex !important;
 		align-items: center !important;
-		gap: 14px !important;
+		justify-content: flex-end !important;
+		gap: 12px !important;
+		height: 28px !important;
 		margin: 0 !important;
 		padding: 0 !important;
 		z-index: 999995 !important;
 		transform: translateZ(0);
 	}
 
-	/* 기본값(어두운 배경 기준): 밝은(_sub) 아이콘 */
-	.m_header_btns .m_tel_btn {
-		display: inline-block;
-		width: 22px;
-		height: 24px;
-		background: transparent url('../img/m/m_tel_sub_img.png') center / contain no-repeat !important;
+	.m_header_btns .m_tel_btn,
+	.m_header_btns .m_menu_open_btn,
+	.m_header_btns .m_menu_btn {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		height: 28px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		flex: 0 0 auto !important;
+	}
+
+	/* 전화 아이콘: 기본/어두운 배경(m-header-dark, b, f)은 밝은 아이콘 */
+	.m_header_btns .m_tel_btn,
+	header.header.m-header-dark .m_header_btns .m_tel_btn,
+	header.header.b .m_header_btns .m_tel_btn,
+	header.header.f .m_header_btns .m_tel_btn {
+		width: 24px !important;
+		background: transparent url('../img/m/m_tel_sub_img.png') center / 20px 20px no-repeat !important;
 		font-size: 0;
 		line-height: 0;
 		color: transparent;
 	}
 
+	/* 밝은 배경(m-header-light)에서만 어두운 전화 아이콘 */
+	header.header.m-header-light .m_header_btns .m_tel_btn {
+		background: transparent url('../img/m/m_tel_img.png') center / 20px 20px no-repeat !important;
+	}
+
+	/* 햄버거 / X 버튼 */
 	.m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_btn {
 		position: relative;
 		z-index: 999996;
-		display: inline-block;
-		width: 30px;
-		height: 24px;
-		padding: 0;
+		width: 28px !important;
 		border: 0;
-		background: transparent url('../img/m/m_menu_btn_sub.png') center / contain no-repeat !important;
+		background: transparent !important;
+		background-image: none !important;
 		cursor: pointer;
-		font-size: 0;
-		line-height: 0;
-		color: transparent;
-		overflow: hidden;
-	}
-
-	/* 밝은 배경(m-header-light): 어두운 아이콘 */
-	header.header.m-header-light .m_header_btns .m_tel_btn {
-		background: transparent url('../img/m/m_tel_img.png') center / contain no-repeat !important;
-	}
-
-	header.header.m-header-light .m_header_btns .m_menu_open_btn,
-	header.header.m-header-light .m_header_btns .m_menu_btn {
-		background: transparent url('../img/m/m_menu_btn.png') center / contain no-repeat !important;
-	}
-
-	/* 어두운 배경(m-header-dark, b, f): 밝은(_sub) 아이콘 */
-	header.header.m-header-dark .m_header_btns .m_tel_btn,
-	header.header.b .m_header_btns .m_tel_btn,
-	header.header.f .m_header_btns .m_tel_btn {
-		background: transparent url('../img/m/m_tel_sub_img.png') center / contain no-repeat !important;
-	}
-
-	header.header.m-header-dark .m_header_btns .m_menu_open_btn,
-	header.header.m-header-dark .m_header_btns .m_menu_btn,
-	header.header.b .m_header_btns .m_menu_open_btn,
-	header.header.b .m_header_btns .m_menu_btn,
-	header.header.f .m_header_btns .m_menu_open_btn,
-	header.header.f .m_header_btns .m_menu_btn {
-		background: transparent url('../img/m/m_menu_btn_sub.png') center / contain no-repeat !important;
-	}
-
-	/* 메뉴 서랍 열린 상태(X 닫기 버튼) */
-	body.m-nav-open .m_header_btns .m_menu_open_btn,
-	body.m-nav-open .m_header_btns .m_menu_btn,
-	.m_header_btns .m_menu_open_btn.is-open,
-	.m_header_btns .m_menu_btn.is-open {
-		width: 30px;
-		height: 30px;
-		background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cline x1='5' y1='5' x2='31' y2='31' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='31' y1='5' x2='5' y2='31' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 26px 26px no-repeat !important;
-		filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
 		overflow: visible;
+		-webkit-tap-highlight-color: transparent;
 	}
 
-	body.m-nav-open .m_header_btns .m_menu_open_btn::after,
-	body.m-nav-open .m_header_btns .m_menu_btn::after,
-	.m_header_btns .m_menu_open_btn.is-open::after,
-	.m_header_btns .m_menu_btn.is-open::after {
+	.m_header_btns .m_menu_open_btn::before,
+	.m_header_btns .m_menu_open_btn::after,
+	.m_header_btns .m_menu_btn::before,
+	.m_header_btns .m_menu_btn::after {
 		content: none !important;
+		display: none !important;
+		background: none !important;
+	}
+
+	.m_header_btns .m_burger_box {
+		position: relative;
+		display: block;
+		width: 22px;
+		height: 16px;
+		pointer-events: none;
+	}
+
+	.m_header_btns .m_burger_line {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 2px;
+		border-radius: 2px;
+		background-color: #ffffff;
+		transform-origin: center;
+		transition:
+			transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.2s ease,
+			top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 0.25s ease;
+	}
+
+	.m_header_btns .m_burger_line:nth-child(1) { top: 0; }
+	.m_header_btns .m_burger_line:nth-child(2) { top: 7px; }
+	.m_header_btns .m_burger_line:nth-child(3) { top: 14px; }
+
+	header.header.m-header-light:not(.m-nav-open) .m_header_btns .m_burger_line {
+		background-color: #11243a;
+	}
+
+	body.m-nav-open .m_header_btns .m_burger_line,
+	.m_header_btns .m_menu_open_btn.is-open .m_burger_line,
+	.m_header_btns .m_menu_btn.is-open .m_burger_line {
+		background-color: #ffffff;
+	}
+
+	body.m-nav-open .m_header_btns .m_burger_line:nth-child(1),
+	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(1),
+	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(1) {
+		top: 7px;
+		transform: rotate(45deg);
+	}
+
+	body.m-nav-open .m_header_btns .m_burger_line:nth-child(2),
+	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(2),
+	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(2) {
+		opacity: 0;
+		transform: scaleX(0.2);
+	}
+
+	body.m-nav-open .m_header_btns .m_burger_line:nth-child(3),
+	.m_header_btns .m_menu_open_btn.is-open .m_burger_line:nth-child(3),
+	.m_header_btns .m_menu_btn.is-open .m_burger_line:nth-child(3) {
+		top: 7px;
+		transform: rotate(-45deg);
 	}
 }
