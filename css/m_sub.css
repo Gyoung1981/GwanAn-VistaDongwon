@@ -2741,7 +2741,8 @@
 
 /* 모바일(991px 이하) 헤더 버튼 위치·간격·밝기별 아이콘·X 애니메이션 통합 관리 */
 @media screen and (max-width: 991px) {
-	.m_header_btns {
+	.m_header_btns,
+	body.m-nav-open .m_header_btns {
 		position: fixed !important;
 		top: 16px !important;
 		right: 16px !important;
@@ -2754,20 +2755,23 @@
 		height: 28px !important;
 		margin: 0 !important;
 		padding: 0 !important;
-		z-index: 999995 !important;
-		transform: translateZ(0);
+		z-index: 999999 !important;
+		transform: none !important;
 	}
 
 	.m_header_btns .m_tel_btn,
 	.m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_btn {
+		position: relative !important;
 		display: inline-flex !important;
 		align-items: center !important;
 		justify-content: center !important;
 		height: 28px !important;
 		margin: 0 !important;
 		padding: 0 !important;
+		border: 0 !important;
 		flex: 0 0 auto !important;
+		box-sizing: border-box !important;
 	}
 
 	/* 전화 아이콘: 기본/어두운 배경(m-header-dark, b, f)은 밝은 아이콘 */
@@ -2777,28 +2781,29 @@
 	header.header.f .m_header_btns .m_tel_btn {
 		width: 24px !important;
 		background: transparent url('../img/m/m_tel_sub_img.png') center / 20px 20px no-repeat !important;
-		font-size: 0;
-		line-height: 0;
-		color: transparent;
+		font-size: 0 !important;
+		line-height: 0 !important;
+		color: transparent !important;
 	}
 
 	/* 밝은 배경(m-header-light)에서만 어두운 전화 아이콘 */
 	header.header.m-header-light .m_header_btns .m_tel_btn {
+		width: 24px !important;
 		background: transparent url('../img/m/m_tel_img.png') center / 20px 20px no-repeat !important;
+		font-size: 0 !important;
+		line-height: 0 !important;
+		color: transparent !important;
 	}
 
 	/* 햄버거 / X 버튼 */
 	.m_header_btns .m_menu_open_btn,
 	.m_header_btns .m_menu_btn {
-		position: relative;
-		z-index: 999996;
 		width: 28px !important;
-		border: 0;
 		background: transparent !important;
 		background-image: none !important;
-		cursor: pointer;
-		overflow: visible;
-		-webkit-tap-highlight-color: transparent;
+		cursor: pointer !important;
+		overflow: visible !important;
+		-webkit-tap-highlight-color: transparent !important;
 	}
 
 	.m_header_btns .m_menu_open_btn::before,
@@ -2815,6 +2820,8 @@
 		display: block !important;
 		width: 22px !important;
 		height: 16px !important;
+		margin: 0 !important;
+		padding: 0 !important;
 		pointer-events: none !important;
 	}
 
@@ -2823,6 +2830,8 @@
 		left: 0 !important;
 		width: 100% !important;
 		height: 2px !important;
+		margin: 0 !important;
+		padding: 0 !important;
 		border-radius: 2px !important;
 		background-color: #ffffff !important;
 		transform: none !important;
