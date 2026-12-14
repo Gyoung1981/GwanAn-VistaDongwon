@@ -1510,12 +1510,16 @@ body {
 	}
 
 	.open_banner {
+		position: fixed !important;
 		top: auto !important;
 		bottom: 92px !important;
 		right: 12px !important;
 		width: 72px !important;
 		height: 72px !important;
-		line-height: 72px !important;
+		line-height: 1 !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
 		transform: none !important;
 	}
 
@@ -1525,6 +1529,8 @@ body {
 		left: 50% !important;
 		width: 72px !important;
 		height: 72px !important;
+		transform-origin: center center !important;
+		background-image: url('../img/main/section01_banner_text.png') !important;
 		background-size: contain !important;
 		background-repeat: no-repeat !important;
 		background-position: center !important;
@@ -1532,9 +1538,23 @@ body {
 		pointer-events: none !important;
 	}
 
-	.open_banner img {
+	.open_banner .inner_circle {
+		position: relative !important;
+		z-index: 2 !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
 		width: 54px !important;
-		height: auto !important;
+		height: 54px !important;
+		line-height: 1 !important;
+	}
+
+	.open_banner img {
+		display: block !important;
+		width: 54px !important;
+		height: 54px !important;
+		object-fit: contain !important;
+		margin: 0 !important;
 	}
 
 	.open_banner_bt {
