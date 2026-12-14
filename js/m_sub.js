@@ -1,4 +1,6 @@
 (function () {
+	var MOBILE_MAX = 991;
+
 	function syncLogoLinks() {
 		var logos = document.querySelectorAll('header .logo, .m_nav_logo a');
 		logos.forEach(function (logo) {
@@ -7,7 +9,7 @@
 	}
 
 	function isMobile() {
-		return window.innerWidth <= 991;
+		return window.innerWidth <= MOBILE_MAX;
 	}
 
 	function ensureBurgerLines(btn) {
@@ -33,15 +35,82 @@
 		});
 	}
 
-	function syncDrawerHeaderTone(isOpen) {
+	function parseColor(str) {
+		if (!str || str === 'transparent' || str === 'none') return null;
+		var m = str.match(/rgba?\(([^)]+)\)/i);
+		if (!m) return null;
+		var p = m[1].split(',').map(function (v) { return parseFloat(v.trim()); });
+		if (p.length < 3 || p.some(isNaN)) return null;
+		var a = p.length >= 4 && !isNaN(p[3]) ? p[3] : 1;
+		if (a <= 0.05) return null;
+		return { r: p[0], g: p[1], b: p[2], a: a };
+	}
+
+	function getLuminance(c) {
+		function ch(v) {
+			var s = v / 255;
+			return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+		}
+		return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+	}
+
+	function findBgColor(el) {
+		var cur = el;
+		while (cur && cur !== document.documentElement) {
+			var parsed = parseColor(window.getComputedStyle(cur).backgroundColor);
+			if (parsed) return parsed;
+			cur = cur.parentElement;
+		}
+		return parseColor(window.getComputedStyle(document.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+	}
+
+	function syncHeaderByBackground() {
 		var header = document.querySelector('header.header');
-		if (!header || !isMobile()) return;
-		if (isOpen) {
+		if (!header) return;
+
+		if (!isMobile()) {
+			header.classList.remove('m-header-light', 'm-header-dark');
+			return;
+		}
+
+		// 서랍이 열려 있으면 어두운 서랍 위이므로 밝은 아이콘(m-header-dark) 유지
+		if (document.body.classList.contains('m-nav-open')) {
 			header.classList.remove('m-header-light');
 			header.classList.add('m-header-dark');
-		} else if (window.mSection02Motion && typeof window.mSection02Motion.check === 'function') {
-			window.mSection02Motion.check();
+			return;
 		}
+
+		var rect = header.getBoundingClientRect();
+		var x = Math.round(window.innerWidth / 2);
+		var y = Math.min(window.innerHeight - 2, Math.max(2, Math.round(rect.bottom + 8)));
+
+		var stack = document.elementsFromPoint(x, y) || [];
+		var tone = 'dark'; // 기본은 어두운 배경 기준(밝은 아이콘)
+
+		for (var i = 0; i < stack.length; i++) {
+			var item = stack[i];
+			if (!item || item === header || header.contains(item)) continue;
+			if (item.closest && (item.closest('header') || item.closest('#mNavDrawer') || item.closest('.m_sub_visit_banner'))) {
+				continue;
+			}
+			var bg = findBgColor(item);
+			if (bg) {
+				tone = getLuminance(bg) > 0.45 ? 'light' : 'dark';
+				break;
+			}
+		}
+
+		header.classList.toggle('m-header-light', tone === 'light');
+		header.classList.toggle('m-header-dark', tone === 'dark');
+	}
+
+	var rafId = null;
+	function scheduleHeaderSync() {
+		if (rafId) return;
+		rafId = window.requestAnimationFrame(function () {
+			rafId = null;
+			syncHeaderByBackground();
+		});
 	}
 
 	function openDrawer() {
@@ -51,7 +120,7 @@
 		drawer.setAttribute('aria-hidden', 'false');
 		document.body.classList.add('m-nav-open');
 		syncMenuButtons(true);
-		syncDrawerHeaderTone(true);
+		syncHeaderByBackground();
 		document.documentElement.style.overflow = 'hidden';
 		document.body.style.overflow = 'hidden';
 	}
@@ -63,7 +132,10 @@
 		drawer.setAttribute('aria-hidden', 'true');
 		document.body.classList.remove('m-nav-open');
 		syncMenuButtons(false);
-		syncDrawerHeaderTone(false);
+		syncHeaderByBackground();
+		if (window.mSection02Motion && typeof window.mSection02Motion.check === 'function') {
+			window.mSection02Motion.check();
+		}
 		document.documentElement.style.overflow = '';
 		document.body.style.overflow = '';
 	}
@@ -71,6 +143,7 @@
 	function initMobileNavUI() {
 		syncLogoLinks();
 		syncMenuButtons(document.body.classList.contains('m-nav-open'));
+		syncHeaderByBackground();
 	}
 
 	if (document.readyState === 'loading') {
@@ -78,12 +151,16 @@
 	} else {
 		initMobileNavUI();
 	}
-	window.addEventListener('resize', initMobileNavUI);
+	window.addEventListener('load', syncHeaderByBackground);
+	window.addEventListener('scroll', scheduleHeaderSync, { passive: true });
+	window.addEventListener('resize', function () {
+		initMobileNavUI();
+		scheduleHeaderSync();
+	}, { passive: true });
 
 	document.addEventListener('click', function (e) {
 		var target = e.target;
 
-		// 0) 상단 헤더 로고 및 메뉴 서랍 로고 클릭 시 메인(index.htm)으로 이동
 		var logoLink = target.closest('header .logo, .m_nav_logo a');
 		if (logoLink) {
 			logoLink.setAttribute('href', 'index.htm');
@@ -98,7 +175,6 @@
 
 		if (!isMobile()) return;
 
-		// 1) 상단 햄버거/X 버튼 토글
 		var openBtn = target.closest('.m_menu_open_btn, .m_menu_btn');
 		if (openBtn) {
 			e.preventDefault();
@@ -112,7 +188,6 @@
 			return;
 		}
 
-		// 2) 서랍 내부 닫기 버튼(중복 제거 시 숨김 처리되더라도 안전하게 유지)
 		var closeBtn = target.closest('#mNavCloseBtn, .m_nav_close');
 		if (closeBtn) {
 			e.preventDefault();
@@ -121,7 +196,6 @@
 			return;
 		}
 
-		// 3) 서랍 내 1차 메뉴 아코디언 토글
 		var depth1Btn = target.closest('#mNavDrawer .m_nav_item.has-sub > .m_nav_depth1');
 		if (depth1Btn) {
 			e.preventDefault();
@@ -145,7 +219,6 @@
 			return;
 		}
 
-		// 4) 서랍 내 링크 클릭 시 서랍만 닫고 기본 이동
 		var navLink = target.closest('#mNavDrawer a[href]');
 		if (navLink) {
 			var href = navLink.getAttribute('href');
@@ -156,7 +229,6 @@
 			return;
 		}
 
-		// 5) 2단 브레드크럼 드롭다운 토글
 		var ddBtn = target.closest('.m_sub_dd_btn');
 		if (ddBtn) {
 			e.preventDefault();
@@ -177,7 +249,6 @@
 			return;
 		}
 
-		// 바깥 클릭 시 2단 드롭다운 닫기
 		if (!target.closest('.m_sub_dd_col')) {
 			document.querySelectorAll('.m_sub_dd_col').forEach(function (c) {
 				c.classList.remove('is-open');
