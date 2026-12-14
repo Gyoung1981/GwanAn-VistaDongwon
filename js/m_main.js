@@ -190,7 +190,7 @@ $(function () {
 		if (!isMobile()) return false;
 		var rect = sec05El.getBoundingClientRect();
 		var vh = window.innerHeight || document.documentElement.clientHeight;
-		return rect.top < vh * 0.8 && rect.bottom > vh * 0.2;
+		return rect.top < vh * 0.95 && rect.bottom > vh * 0.05;
 	}
 
 	function renderSlide(idx) {
@@ -225,7 +225,7 @@ $(function () {
 				return;
 			}
 			renderSlide(currentIdx + 1);
-		}, 2000);
+		}, 1000);
 	}
 
 	function syncSec05Loop() {
@@ -243,14 +243,19 @@ $(function () {
 		.on('touchstart.m5', function (e) {
 			if (!isMobile()) return;
 			stopLoop();
-			touchStartX = e.originalEvent.touches[0].clientX;
+			var touches = e.originalEvent && e.originalEvent.touches;
+			if (touches && touches.length) {
+				touchStartX = touches[0].clientX;
+			}
 		})
 		.on('touchend.m5', function (e) {
 			if (!isMobile()) return;
-			var endX = e.originalEvent.changedTouches[0].clientX;
-			var diff = touchStartX - endX;
-			if (Math.abs(diff) > 35) {
-				renderSlide(diff > 0 ? currentIdx + 1 : currentIdx - 1);
+			var changed = e.originalEvent && e.originalEvent.changedTouches;
+			if (changed && changed.length) {
+				var diff = touchStartX - changed[0].clientX;
+				if (Math.abs(diff) > 35) {
+					renderSlide(diff > 0 ? currentIdx + 1 : currentIdx - 1);
+				}
 			}
 			syncSec05Loop();
 		});
