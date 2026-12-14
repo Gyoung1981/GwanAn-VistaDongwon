@@ -170,16 +170,65 @@ $(function () {
 	var autoTimer = null;
 	var touchStartX = 0;
 	var resizeTimer = null;
+	var isWrapping = false;
 	var sec05El = document.querySelector('.section_05');
+	var mSec05Wrap = document.querySelector('.m_sec05_wrap');
 	var $track = $('.m_sec05_track');
-	var $slides = $('.m_s5_slide');
 	var $num = $('.m_num');
 	var $progressBar = $('.m_sec05_progress_bar');
 
 	if (!$track.length || !sec05El) return;
 
+	var $origSlides = $track.find('.m_s5_slide');
+	if ($origSlides.length < totalSlides) return;
+
+	// 6번 -> 1번 전환 시 오른쪽으로 자연스럽게 이어지도록 첫 슬라이드 복제본 추가
+	var $cloneFirst = null;
+	if (!$track.find('.m_s5_slide_clone').length) {
+		$cloneFirst = $origSlides.eq(0).clone().addClass('m_s5_slide_clone is-clone');
+		$track.append($cloneFirst);
+	}
+	var $allSlides = $track.find('.m_s5_slide');
+	var slotCount = $allSlides.length; // 7슬롯 (0~5 원본, 6 복제본)
+	var stepPct = 100 / slotCount;
+	var trackEl = $track[0];
+
+	function applyTrackLayout() {
+		if (!trackEl) return;
+		trackEl.style.width = (slotCount * 100) + '%';
+		for (var i = 0; i < $allSlides.length; i++) {
+			$allSlides[i].style.flex = '0 0 ' + stepPct + '%';
+			$allSlides[i].style.width = stepPct + '%';
+			$allSlides[i].style.maxWidth = stepPct + '%';
+		}
+	}
+
+	function setTrackTransform(slotIndex, withTransition) {
+		if (!trackEl) return;
+		trackEl.style.transition = withTransition ? 'transform 0.45s ease' : 'none';
+		trackEl.style.transform = 'translate3d(' + (-(slotIndex * stepPct)) + '%, 0, 0)';
+	}
+
+	function syncPagerAndActive(logicalIdx) {
+		var displayIdx = ((logicalIdx % totalSlides) + totalSlides) % totalSlides;
+		if ($num.length) {
+			$num.text(pad2(displayIdx + 1));
+		}
+		if ($progressBar.length) {
+			var fillPct = (((displayIdx + 1) / totalSlides) * 100).toFixed(4) + '%';
+			$progressBar.css('width', fillPct);
+		}
+		for (var i = 0; i < $allSlides.length; i++) {
+			if (i === displayIdx) {
+				$allSlides[i].classList.add('is-active');
+			} else {
+				$allSlides[i].classList.remove('is-active');
+			}
+		}
+	}
+
 	function isMobile() {
-		return window.innerWidth <= 991;
+		return (window.innerWidth || document.documentElement.clientWidth) <= 991;
 	}
 
 	function pad2(n) {
@@ -188,25 +237,43 @@ $(function () {
 
 	function isSec05InViewport() {
 		if (!isMobile()) return false;
-		var rect = sec05El.getBoundingClientRect();
+		var targetEl = (mSec05Wrap && mSec05Wrap.offsetHeight > 0) ? mSec05Wrap : sec05El;
+		var rect = targetEl.getBoundingClientRect();
 		var vh = window.innerHeight || document.documentElement.clientHeight;
-		return rect.top < vh * 0.95 && rect.bottom > vh * 0.05;
+		return rect.top < vh && rect.bottom > 0;
 	}
 
-	function renderSlide(idx) {
-		currentIdx = ((idx % totalSlides) + totalSlides) % totalSlides;
-		var movePct = -(currentIdx * (100 / totalSlides));
-		$track.css('transform', 'translate3d(' + movePct + '%, 0, 0)');
+	function renderSlide(idx, immediate) {
+		if (isWrapping && !immediate) return;
 
-		$num.text(pad2(currentIdx + 1));
-		var fillPct = (((currentIdx + 1) / totalSlides) * 100).toFixed(4) + '%';
-		$progressBar.css('width', fillPct);
+		// 6번(인덱스 5)에서 다음(6)으로 넘어갈 때 오른쪽으로 1칸 이어진 뒤 0번으로 부드럽게 리셋
+		if (idx >= totalSlides && !immediate) {
+			isWrapping = true;
+			currentIdx = 0;
+			syncPagerAndActive(0);
+			setTrackTransform(totalSlides, true);
 
-		$slides.removeClass('is-active');
-		var $active = $slides.eq(currentIdx);
-		if ($active.length) {
-			$active.addClass('is-active');
+			setTimeout(function () {
+				setTrackTransform(0, false);
+				if (trackEl) {
+					void trackEl.offsetWidth;
+					trackEl.style.transition = 'transform 0.45s ease';
+				}
+				isWrapping = false;
+			}, 470);
+			return;
 		}
+
+		if (idx < 0 && !immediate) {
+			currentIdx = totalSlides - 1;
+			syncPagerAndActive(currentIdx);
+			setTrackTransform(currentIdx, true);
+			return;
+		}
+
+		currentIdx = ((idx % totalSlides) + totalSlides) % totalSlides;
+		syncPagerAndActive(currentIdx);
+		setTrackTransform(currentIdx, !immediate);
 	}
 
 	function stopLoop() {
@@ -224,8 +291,12 @@ $(function () {
 				stopLoop();
 				return;
 			}
-			renderSlide(currentIdx + 1);
-		}, 1000);
+			if (currentIdx === totalSlides - 1) {
+				renderSlide(totalSlides, false);
+			} else {
+				renderSlide(currentIdx + 1, false);
+			}
+		}, 2000);
 	}
 
 	function syncSec05Loop() {
@@ -254,24 +325,36 @@ $(function () {
 			if (changed && changed.length) {
 				var diff = touchStartX - changed[0].clientX;
 				if (Math.abs(diff) > 35) {
-					renderSlide(diff > 0 ? currentIdx + 1 : currentIdx - 1);
+					if (diff > 0) {
+						if (currentIdx === totalSlides - 1) {
+							renderSlide(totalSlides, false);
+						} else {
+							renderSlide(currentIdx + 1, false);
+						}
+					} else {
+						renderSlide(currentIdx - 1, false);
+					}
 				}
 			}
 			syncSec05Loop();
 		});
 
 	window.addEventListener('scroll', syncSec05Loop, { passive: true });
+	document.addEventListener('scroll', syncSec05Loop, { passive: true, capture: true });
 	window.addEventListener('touchend', syncSec05Loop, { passive: true });
+	window.addEventListener('touchmove', syncSec05Loop, { passive: true });
 
 	$(window).off('resize.m5').on('resize.m5', function () {
 		clearTimeout(resizeTimer);
 		resizeTimer = setTimeout(function () {
-			renderSlide(currentIdx);
+			applyTrackLayout();
+			renderSlide(currentIdx, true);
 			syncSec05Loop();
 		}, 120);
 	});
 
-	renderSlide(0);
+	applyTrackLayout();
+	renderSlide(0, true);
 	stopLoop();
-	setTimeout(syncSec05Loop, 250);
+	setTimeout(syncSec05Loop, 300);
 });
