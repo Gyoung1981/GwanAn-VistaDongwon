@@ -11,7 +11,7 @@ File Name: C:\Users\user\Desktop\광안동원비스타\복제홈피\광안센텀
 Content Type: application/javascript
 
 Uri: https://광안센텀비스타동원.com/
-File Name: C:\Users\user\Desktop\광안동원비스타\복제홈피\광안센텀비스타동원.com\index.htm
+File Name: C:\Users\user\Desktop\광안동원비스타\복제홈피\광안센텀비스타동원.com\index.html
 Content Type: text/html
 
 Uri: https://광안센텀비스타동원.com/agreement.php

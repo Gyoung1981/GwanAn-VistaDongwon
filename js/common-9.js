@@ -94,7 +94,7 @@ $(function() {
 		if (window.innerWidth < 992) return;
 		e.preventDefault();
 		e.stopPropagation();
-		window.location.href = 'index.htm';
+		window.location.href = 'index.html';
 	});
 });
 

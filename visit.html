@@ -16,7 +16,6 @@
 	<link rel="stylesheet" href="css/fontawesome.css">
 	<link rel="stylesheet" href="css/common.css?1795137876">
 	<link rel="stylesheet" href="css/style.css?1795137876">
-	<link rel="stylesheet" href="css/m_sub.css">
 	<link rel="stylesheet" href="css/sub-1.css?1795137881">
 
 	<!-- js -->
@@ -46,6 +45,7 @@
 			width: 100%;
 			background-color: transparent;
 			box-shadow: none;
+			z-index: 999990;
 		}
 		.header.w {
 			background-color: #ffffff;
@@ -83,10 +83,13 @@
 			font-weight: 800 !important;
 		}
 
+		/* PC(992px 이상) 레이아웃 */
 		@media screen and (min-width: 992px) {
 			.m_header_btns,
-			.m_gnb_wrap {
-				display: none;
+			.m_gnb_wrap,
+			.m_sub_visual_wrap,
+			.m_nav_drawer {
+				display: none !important;
 			}
 			.header .nav_wrap {
 				position: static;
@@ -118,9 +121,6 @@
 				min-width: 120px;
 				text-align: center;
 			}
-			.m_sub_visual_wrap {
-				display: none !important;
-			}
 			.parallax {
 				position: relative;
 				top: 0;
@@ -129,6 +129,72 @@
 			.visit_page_wrap {
 				padding-top: 56px;
 				min-height: auto;
+			}
+			.footer {
+				display: block;
+				padding: 75px 100px;
+				background-color: #11243a;
+				font-family: 'NotoSansKR-Medium';
+				color: #ffffff;
+				font-size: 14px;
+			}
+			.footer .row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				max-width: 1480px;
+				margin: auto;
+				padding: 0;
+			}
+			.footer .cp_info .top__ {
+				font-size: 18px;
+				margin-bottom: 5px;
+			}
+			.footer .cp_info .bt__ {
+				letter-spacing: 0.5px;
+			}
+			.footer .pharases {
+				font-size: 12px;
+				font-family: 'NotoSansKR-Regular';
+				margin-top: 35px;
+				color: #a6aaaf;
+			}
+			.footer .rt_area {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+			}
+			.footer .rt_area .ft_tel_box {
+				text-align: right;
+				line-height: 1.35;
+			}
+			.footer .rt_area .ft_brand_wrap {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-end;
+				gap: 6px;
+				margin-bottom: 8px;
+			}
+			.footer .rt_area .ft_logo_img {
+				display: block;
+				max-height: 42px;
+				width: auto;
+			}
+			.footer .rt_area .ft_brand_sub {
+				font-size: 13px;
+				font-weight: 400;
+				color: rgba(255, 255, 255, 0.85);
+			}
+			.footer .rt_area .ft_tel,
+			.footer .rt_area .ft_tel .ft_tel_prefix,
+			.footer .rt_area .ft_tel .ft_tel_main {
+				display: inline-block;
+				font-size: 36px;
+				font-weight: 800;
+				color: #ffffff;
+				text-decoration: none;
+				font-family: 'Pretendard', 'Noto Sans KR', '맑은 고딕', sans-serif;
+				letter-spacing: -0.5px;
 			}
 		}
 
@@ -140,39 +206,243 @@
 			}
 		}
 
+		/* 모바일(991px 이하) 전용 스타일 */
 		@media screen and (max-width: 991px) {
+			html,
+			body {
+				min-width: 0 !important;
+				width: 100% !important;
+				overflow-x: hidden !important;
+			}
 			.header {
 				display: block !important;
 				visibility: visible !important;
 				opacity: 1 !important;
 				height: 60px !important;
-				z-index: 10000 !important;
+				z-index: 999990 !important;
 			}
 			.header .right_box,
-			.header .drop_menu {
+			.header .drop_menu,
+			.parallax,
+			.route_menu_wrap,
+			.footer {
 				display: none !important;
 			}
 			.header .row {
 				display: flex !important;
 				align-items: center !important;
-				justify-content: flex-start !important;
+				justify-content: space-between !important;
 				width: 100% !important;
 				height: 60px !important;
-				padding: 0 16px !important;
+				padding: 0 14px !important;
 				position: relative !important;
 			}
 			.header .logo {
-				width: 165px !important;
-				height: 32px !important;
+				width: 155px !important;
+				height: 30px !important;
+				background-image: url('img/logo_sub_img_new.png') !important;
 				background-size: contain !important;
 				background-repeat: no-repeat !important;
 				background-position: left center !important;
+				text-indent: -9999px !important;
 				margin: 0 !important;
 				flex-shrink: 0 !important;
 			}
-			.parallax,
-			.route_menu_wrap {
-				display: none !important;
+			.m_header_btns {
+				position: fixed;
+				top: 16px;
+				right: 16px;
+				display: inline-flex;
+				align-items: center;
+				gap: 12px;
+				height: 28px;
+				z-index: 999999;
+			}
+			.m_header_btns .m_tel_btn {
+				width: 24px;
+				height: 28px;
+				background: transparent url('img/m/m_tel_sub_img.png') center / 20px 20px no-repeat;
+				font-size: 0;
+				line-height: 0;
+				color: transparent;
+			}
+			.m_header_btns .m_menu_open_btn,
+			.m_header_btns .m_menu_btn {
+				position: relative;
+				width: 28px;
+				height: 28px;
+				padding: 0;
+				border: 0;
+				background: transparent;
+				cursor: pointer;
+			}
+			.m_header_btns .m_burger_box {
+				position: relative;
+				display: block;
+				width: 22px;
+				height: 16px;
+				pointer-events: none;
+			}
+			.m_header_btns .m_burger_line {
+				position: absolute;
+				left: 0;
+				width: 100%;
+				height: 2px;
+				border-radius: 2px;
+				background-color: #ffffff;
+				transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+			}
+			.m_header_btns .m_burger_line:nth-child(1) { top: 0; }
+			.m_header_btns .m_burger_line:nth-child(2) { top: 7px; }
+			.m_header_btns .m_burger_line:nth-child(3) { top: 14px; }
+			body.m-nav-open .m_header_btns .m_burger_line:nth-child(1) { top: 7px; transform: rotate(45deg); }
+			body.m-nav-open .m_header_btns .m_burger_line:nth-child(2) { top: 7px; opacity: 0; }
+			body.m-nav-open .m_header_btns .m_burger_line:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+			.m_header_btns .sr_only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+			}
+
+			.m_nav_drawer {
+				display: none;
+				position: fixed;
+				inset: 0;
+				width: 100%;
+				height: 100vh;
+				background-color: #0d1f33;
+				z-index: 1000000;
+				overflow-y: auto;
+			}
+			.m_nav_drawer.is-open { display: block; }
+			.m_nav_inner { padding: 56px 24px 48px; }
+			.m_nav_logo { text-align: center; margin-bottom: 30px; }
+			.m_nav_logo img { display: inline-block; max-width: 170px; height: auto; }
+			.m_nav_list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+			.m_nav_item { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+			.m_nav_depth1 {
+				display: block;
+				width: 100%;
+				padding: 15px 10px;
+				background: transparent;
+				border: 0;
+				color: #ffffff;
+				font-size: 17px;
+				font-weight: 700;
+				text-align: center;
+				cursor: pointer;
+			}
+			.m_nav_depth2 { display: none; list-style: none; margin: 0 0 14px; padding: 0; background-color: #ffffff; }
+			.m_nav_item.is-active .m_nav_depth2 { display: block; }
+			.m_nav_depth2 li { border-bottom: 1px solid #e5e8ec; }
+			.m_nav_depth2 li:last-child { border-bottom: 0; }
+			.m_nav_depth2 li a {
+				display: block;
+				padding: 13px 12px;
+				color: #11243a;
+				font-size: 14.5px;
+				font-weight: 500;
+				text-align: center;
+				text-decoration: none;
+			}
+
+			.m_sub_visual_wrap { display: block; width: 100%; position: relative; z-index: 500; }
+			.m_sub_hero {
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+				width: 100%;
+				height: 220px;
+				background-color: #102338;
+				background-size: cover;
+				background-position: center;
+				overflow: hidden;
+			}
+			.m_sub_hero::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: rgba(16, 35, 56, 0.42);
+				z-index: 1;
+			}
+			.m_sub_hero_inner { position: relative; z-index: 2; padding: 0 16px; color: #ffffff; }
+			.m_sub_cate { margin: 0; font-size: 13px; font-weight: 500; }
+			.m_sub_line { display: block; width: 18px; height: 1px; background-color: rgba(255, 255, 255, 0.7); margin: 8px auto; }
+			.m_sub_page_title { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; }
+
+			.m_sub_breadcrumb {
+				position: relative;
+				display: flex;
+				align-items: stretch;
+				width: 100%;
+				height: 44px;
+				background-color: #102338;
+				z-index: 600;
+			}
+			.m_sub_home_btn {
+				flex: 0 0 44px;
+				width: 44px;
+				height: 44px;
+				background-color: #990544;
+				color: #ffffff;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 17px;
+				text-decoration: none;
+			}
+			.m_sub_dd_col { position: relative; flex: 1 1 0; min-width: 0; border-left: 1px solid rgba(255, 255, 255, 0.14); }
+			.m_sub_dd_btn {
+				width: 100%;
+				height: 100%;
+				padding: 0 12px 0 14px;
+				background: transparent;
+				border: 0;
+				color: #ffffff;
+				font-size: 13.5px;
+				font-weight: 600;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				cursor: pointer;
+			}
+			.m_sub_dd_text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+			.m_sub_dd_arrow { margin-left: 6px; transition: transform 0.2s ease; }
+			.m_sub_dd_col.is-open .m_sub_dd_arrow { transform: rotate(90deg); }
+			.m_sub_dd_list {
+				display: none;
+				position: absolute;
+				top: 44px;
+				left: 0;
+				right: 0;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				background-color: #ffffff;
+				border: 1px solid #d7dce2;
+				border-top: 0;
+				z-index: 9999;
+			}
+			.m_sub_dd_col.is-open .m_sub_dd_list { display: block; }
+			.m_sub_dd_list li { border-bottom: 1px solid #e6eaef; }
+			.m_sub_dd_list li:last-child { border-bottom: 0; }
+			.m_sub_dd_list li a {
+				display: block;
+				padding: 11px 12px;
+				color: #11243a;
+				font-size: 13px;
+				font-weight: 500;
+				text-decoration: none;
+			}
+
+			.visit_page_wrap {
+				padding: 36px 16px 48px;
+				min-height: auto;
 			}
 		}
 
@@ -181,12 +451,6 @@
 			padding: 130px 16px 64px;
 			min-height: calc(100vh - 60px);
 		}
-		@media screen and (max-width: 991px) {
-			.visit_page_wrap {
-				padding: 90px 16px 48px;
-			}
-		}
-
 		.visit_container {
 			max-width: 460px;
 			margin: 0 auto;
@@ -348,150 +612,71 @@
 			font-weight: 700;
 			user-select: none;
 		}
-
-
-
-		@media screen and (max-width: 991px) {
-			.footer {
-				display: none !important;
-			}
-		}
-
-		@media screen and (min-width: 992px) {
-			.footer {
-				display: block;
-				padding: 75px 100px;
-				background-color: #11243a;
-				font-family: 'NotoSansKR-Medium';
-				color: #ffffff;
-				font-size: 14px;
-			}
-			.footer .row {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				max-width: 1480px;
-				margin: auto;
-				padding: 0;
-			}
-			.footer .cp_info .top__ {
-				font-size: 18px;
-				margin-bottom: 5px;
-			}
-			.footer .cp_info .bt__ {
-				letter-spacing: 0.5px;
-			}
-			.footer .pharases {
-				font-size: 12px;
-				font-family: 'NotoSansKR-Regular';
-				margin-top: 35px;
-				color: #a6aaaf;
-			}
-			.footer .rt_area {
-				display: flex;
-				align-items: center;
-				justify-content: flex-end;
-			}
-			.footer .rt_area .ft_tel_box {
-				text-align: right;
-				line-height: 1.35;
-			}
-			.footer .rt_area .ft_brand_wrap {
-				display: flex;
-				flex-direction: column;
-				align-items: flex-end;
-				gap: 6px;
-				margin-bottom: 8px;
-			}
-			.footer .rt_area .ft_logo_img {
-				display: block;
-				max-height: 42px;
-				width: auto;
-			}
-			.footer .rt_area .ft_brand_sub {
-				font-size: 13px;
-				font-weight: 400;
-				color: rgba(255, 255, 255, 0.85);
-			}
-			.footer .rt_area .ft_tel,
-			.footer .rt_area .ft_tel .ft_tel_prefix,
-			.footer .rt_area .ft_tel .ft_tel_main {
-				display: inline-block;
-				font-size: 36px;
-				font-weight: 800;
-				color: #ffffff;
-				text-decoration: none;
-				font-family: 'Pretendard', 'Noto Sans KR', '맑은 고딕', sans-serif;
-				letter-spacing: -0.5px;
-			}
-		}
-
-		
 	</style>
 </head>
 
 <body>
 	<header class="header">
 		<div class="row">
-			<a href="index.htm" class="logo">광안 센텀 비스타동원 로고</a>
+			<a href="index.html" class="logo">광안 센텀 비스타동원 로고</a>
 			<div class="right_box">
 				<nav class="nav_wrap">
 					<ul class="nav">
 						<li id="m01"><a href="business.php.html" title="사업안내">사업안내</a></li>
-						<li id="m04"><a href="cpx_layout.php.html" title="단지안내" >단지안내</a></li>
-						<li id="m05"><a href="unitplan.php.html" title="세대안내" >세대안내</a></li>
+						<li id="m04"><a href="cpx_layout.php.html" title="단지안내">단지안내</a></li>
+						<li id="m05"><a href="unitplan.php.html" title="세대안내">세대안내</a></li>
 						<li id="m02"><a href="member_rec_anc.php.html" title="분양안내">분양안내</a></li>
-						<li id="m06"><a href="news.php.html" title="홍보센터" >홍보센터</a></li>
-						<li id="m07"><a href="registration.php.html"  title="관심고객등록">관심고객등록</a></li>
+						<li id="m06"><a href="news.php.html" title="홍보센터">홍보센터</a></li>
+						<li id="m07"><a href="registration.php.html" title="관심고객등록">관심고객등록</a></li>
 					</ul>
 					<div class="drop_menu">
-	<ul class="drop">
-		<li rel="m01">
-			<ul class="sub_menu">
-				<li><a href="business.php.html" title="사업개요" >사업개요</a></li>
-				<li><a href="brand.php.html" title="브랜드소개" >브랜드소개</a></li>
-				<li><a href="position.php.html" title="입지환경" >입지환경</a></li>
-				<li><a href="premium.php.html" title="프리미엄6" >프리미엄6</a></li>
-				<li><a href="location.php.html" title="오시는길" >오시는길</a></li>
-			</ul>
-		</li>
-		<li rel="m02">
-			<ul class="sub_menu">
-				<li><a href="member_rec_anc.php.html" title="모집공고">모집공고</a></li>
-			</ul>
-		</li>
-		<li rel="m04">
-			<ul class="sub_menu">
-				<li><a href="cpx_layout.php.html" title="단지배치도" >단지배치도</a></li>
-				<li><a href="no_layout.php.html" title="동호수배치도" >동호수배치도</a></li>
-				<li><a href="community.php.html" title="커뮤니티" >커뮤니티</a></li>
-				<li><a href="system.php.html" title="스마트시스템" >스마트시스템</a></li>
-				<li><a href="agreement.php.html" title="구내용 이동통신설비 협의서" >구내용 이동통신<br>설비 협의서</a></li>
-			</ul>
-		</li>
-		<li rel="m05">
-			<ul class="sub_menu">
-				<li><a href="unitplan.php.html" title="평면안내" >평면안내</a></li>
-				<li><a href="vr.php.html?CATE=01" title="E모델하우스" >E모델하우스</a></li>
-				<li><a href="interior.php.html" title="인테리어" >인테리어</a></li>
-				<li><a href="finishing.php.html" title="마감재리스트" >마감재리스트</a></li>
-			</ul>
-		</li>
-		<li rel="m06">
-			<ul class="sub_menu">
-				<li><a href="news.php.html" title="언론보도" >언론보도</a></li>
-				<li><a href="promotion.php.html" title="홍보영상" >홍보영상</a></li>
-				<li><a href="winner.php.html" title="이벤트당첨자" >이벤트당첨자</a></li>
-			</ul>
-		</li>
-		<li rel="m07">
-			<ul class="sub_menu">
-				<li><a href="registration.php.html" title="관심고객등록">관심고객등록</a></li>
-				<li><a href="visit.html" title="방문예약">방문예약</a></li>
-			</ul>
-		</li>
-	</ul>
-</div>
+						<ul class="drop">
+							<li rel="m01">
+								<ul class="sub_menu">
+									<li><a href="business.php.html" title="사업개요">사업개요</a></li>
+									<li><a href="brand.php.html" title="브랜드소개">브랜드소개</a></li>
+									<li><a href="position.php.html" title="입지환경">입지환경</a></li>
+									<li><a href="premium.php.html" title="프리미엄6">프리미엄6</a></li>
+									<li><a href="location.php.html" title="오시는길">오시는길</a></li>
+								</ul>
+							</li>
+							<li rel="m02">
+								<ul class="sub_menu">
+									<li><a href="member_rec_anc.php.html" title="모집공고">모집공고</a></li>
+								</ul>
+							</li>
+							<li rel="m04">
+								<ul class="sub_menu">
+									<li><a href="cpx_layout.php.html" title="단지배치도">단지배치도</a></li>
+									<li><a href="no_layout.php.html" title="동호수배치도">동호수배치도</a></li>
+									<li><a href="community.php.html" title="커뮤니티">커뮤니티</a></li>
+									<li><a href="system.php.html" title="스마트시스템">스마트시스템</a></li>
+									<li><a href="agreement.php.html" title="구내용 이동통신설비 협의서">구내용 이동통신<br>설비 협의서</a></li>
+								</ul>
+							</li>
+							<li rel="m05">
+								<ul class="sub_menu">
+									<li><a href="unitplan.php.html" title="평면안내">평면안내</a></li>
+									<li><a href="vr.php.html?CATE=01" title="E모델하우스">E모델하우스</a></li>
+									<li><a href="interior.php.html" title="인테리어">인테리어</a></li>
+									<li><a href="finishing.php.html" title="마감재리스트">마감재리스트</a></li>
+								</ul>
+							</li>
+							<li rel="m06">
+								<ul class="sub_menu">
+									<li><a href="news.php.html" title="언론보도">언론보도</a></li>
+									<li><a href="promotion.php.html" title="홍보영상">홍보영상</a></li>
+									<li><a href="winner.php.html" title="이벤트당첨자">이벤트당첨자</a></li>
+								</ul>
+							</li>
+							<li rel="m07">
+								<ul class="sub_menu">
+									<li><a href="registration.php.html" title="관심고객등록">관심고객등록</a></li>
+									<li><a href="visit.html" title="방문예약">방문예약</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
 				</nav>
 				<a href="tel:010-5957-1400" class="tel custom-tel">
 					<span class="tel-prefix">010)</span>
@@ -499,12 +684,17 @@
 				</a>
 			</div>
 			<div class="m_header_btns">
-			<a href="tel:010-5957-1400" class="m_tel_btn" aria-label="전화상담">
-			<span class="sr_only">전화상담</span>
-			</a>
-			<button type="button" class="m_menu_open_btn m_menu_btn" aria-label="메뉴열기" aria-expanded="false">
-			<span class="sr_only">메뉴열기</span>
-			</button>
+				<a href="tel:010-5957-1400" class="m_tel_btn" aria-label="전화상담">
+					<span class="sr_only">전화상담</span>
+				</a>
+				<button type="button" id="visitMenuBtn" class="m_menu_open_btn m_menu_btn" aria-label="메뉴열기" aria-expanded="false">
+					<span class="m_burger_box" aria-hidden="true">
+						<span class="m_burger_line"></span>
+						<span class="m_burger_line"></span>
+						<span class="m_burger_line"></span>
+					</span>
+					<span class="sr_only">메뉴열기</span>
+				</button>
 			</div>
 		</div>
 	</header>
@@ -519,7 +709,7 @@
 
 	<div class="route_menu_wrap">
 		<ul class="route_menu">
-			<li class="home"><a href="index.htm" title="홈으로가기"><img src="img/sub/icon_home.png?new" alt="홈"></a></li>
+			<li class="home"><a href="index.html" title="홈으로가기"><img src="img/sub/icon_home.png?new" alt="홈"></a></li>
 
 			<li class="rmenu">
 				<a>관심고객등록</a>
@@ -546,44 +736,44 @@
 	</div>
 
 	<div class="m_sub_visual_wrap">
-	<div class="m_sub_hero" style="background-image: url('img/sub/m_sub_visual_bg.jpg');">
-		<div class="m_sub_hero_inner">
-			<p class="m_sub_cate" id="mSubCateLabel">관심고객등록</p>
-			<span class="m_sub_line"></span>
-			<h1 class="m_sub_page_title" id="mSubPageTitle">방문예약</h1>
+		<div class="m_sub_hero" style="background-image: url('img/sub/m_sub_visual_bg.jpg');">
+			<div class="m_sub_hero_inner">
+				<p class="m_sub_cate" id="mSubCateLabel">관심고객등록</p>
+				<span class="m_sub_line"></span>
+				<h1 class="m_sub_page_title" id="mSubPageTitle">방문예약</h1>
+			</div>
+		</div>
+
+		<div class="m_sub_breadcrumb">
+			<a href="index.html" class="m_sub_home_btn" aria-label="메인으로 이동">&#8962;</a>
+
+			<div class="m_sub_dd_col" id="mDepth1Dropdown">
+				<button type="button" class="m_sub_dd_btn" aria-expanded="false">
+					<span class="m_sub_dd_text" id="mDepth1Current">관심고객등록</span>
+					<span class="m_sub_dd_arrow">&gt;</span>
+				</button>
+				<ul class="m_sub_dd_list">
+					<li><a href="business.php.html" data-depth1="사업안내">사업안내</a></li>
+					<li><a href="cpx_layout.php.html" data-depth1="단지안내">단지안내</a></li>
+					<li><a href="unitplan.php.html" data-depth1="세대안내">세대안내</a></li>
+					<li><a href="member_rec_anc.php.html" data-depth1="분양안내">분양안내</a></li>
+					<li><a href="news.php.html" data-depth1="홍보센터">홍보센터</a></li>
+					<li><a href="registration.php.html" data-depth1="관심고객등록">관심고객등록</a></li>
+				</ul>
+			</div>
+
+			<div class="m_sub_dd_col" id="mDepth2Dropdown">
+				<button type="button" class="m_sub_dd_btn" aria-expanded="false">
+					<span class="m_sub_dd_text" id="mDepth2Current">방문예약</span>
+					<span class="m_sub_dd_arrow">&gt;</span>
+				</button>
+				<ul class="m_sub_dd_list" id="mDepth2List">
+					<li><a href="registration.php.html">관심고객등록</a></li>
+					<li><a href="visit.html">방문예약</a></li>
+				</ul>
+			</div>
 		</div>
 	</div>
-
-	<div class="m_sub_breadcrumb">
-		<a href="index.htm" class="m_sub_home_btn" aria-label="메인으로 이동">&#8962;</a>
-
-		<div class="m_sub_dd_col" id="mDepth1Dropdown">
-			<button type="button" class="m_sub_dd_btn" aria-expanded="false">
-				<span class="m_sub_dd_text" id="mDepth1Current">관심고객등록</span>
-				<span class="m_sub_dd_arrow">&gt;</span>
-			</button>
-			<ul class="m_sub_dd_list">
-				<li><a href="business.php.html" data-depth1="사업안내">사업안내</a></li>
-				<li><a href="cpx_layout.php.html" data-depth1="단지안내">단지안내</a></li>
-				<li><a href="unitplan.php.html" data-depth1="세대안내">세대안내</a></li>
-				<li><a href="member_rec_anc.php.html" data-depth1="분양안내">분양안내</a></li>
-				<li><a href="news.php.html" data-depth1="홍보센터">홍보센터</a></li>
-				<li><a href="registration.php.html" data-depth1="관심고객등록">관심고객등록</a></li>
-			</ul>
-		</div>
-
-		<div class="m_sub_dd_col" id="mDepth2Dropdown">
-			<button type="button" class="m_sub_dd_btn" aria-expanded="false">
-				<span class="m_sub_dd_text" id="mDepth2Current">방문예약</span>
-				<span class="m_sub_dd_arrow">&gt;</span>
-			</button>
-			<ul class="m_sub_dd_list" id="mDepth2List">
-				<li><a href="registration.php.html">관심고객등록</a></li>
-				<li><a href="visit.html">방문예약</a></li>
-			</ul>
-		</div>
-	</div>
-</div>
 
 	<main class="visit_page_wrap">
 		<div class="visit_container">
@@ -640,10 +830,9 @@
 			</form>
 
 			<p id="vStatusMsg" class="status_msg"></p>
-			<a href="index.htm" class="back_link">← 메인화면으로 돌아가기</a>
+			<a href="index.html" class="back_link">← 메인화면으로 돌아가기</a>
 		</div>
 	</main>
-
 
 	<footer class="section footer fp-auto-height">
 		<div class="row">
@@ -675,14 +864,11 @@
 		</div>
 	</footer>
 
-
-	
-
 	<div id="mNavDrawer" class="m_nav_drawer" aria-hidden="true">
 		<div class="m_nav_inner">
 			<button type="button" id="mNavCloseBtn" class="m_nav_close" aria-label="메뉴닫기">&times;</button>
 			<div class="m_nav_logo">
-				<a href="index.htm"><img src="img/logo_sub_img_new.png" alt="광안 센텀 비스타동원"></a>
+				<a href="index.html"><img src="img/logo_sub_img_new.png" alt="광안 센텀 비스타동원"></a>
 			</div>
 			<ul class="m_nav_list">
 				<li class="m_nav_item has-sub">
@@ -747,7 +933,7 @@
 			<button type="button" id="visitModalCloseBtn" class="visit_modal_btn">확인</button>
 		</div>
 	</div>
-    <script src="js/m_sub.js"></script>
+
 	<script>
 		$(document).ready(function () {
 			$('body').addClass('open');
@@ -765,9 +951,7 @@
 			if (typeof dateInput.showPicker === 'function') {
 				try {
 					dateInput.showPicker();
-				} catch (err) {
-					// 일부 브라우저/로컬 환경에서는 focus로 대체
-				}
+				} catch (err) {}
 			}
 		}
 
@@ -779,9 +963,7 @@
 			if (typeof this.showPicker === 'function') {
 				try {
 					this.showPicker();
-				} catch (err) {
-					// 일부 환경에서는 기본 동작으로 대체
-				}
+				} catch (err) {}
 			}
 		});
 
@@ -865,32 +1047,129 @@
 			}
 		});
 
-		function syncVisitBreadcrumb() {
-			var cateLabel = document.getElementById('mSubCateLabel');
-			var d1Current = document.getElementById('mDepth1Current');
-			var d2Current = document.getElementById('mDepth2Current');
-			var d2List = document.getElementById('mDepth2List');
+		/* visit.html 자체 모바일 드로어 & 서브 드롭다운 제어 */
+		(function () {
+			const mSubMenus = {
+				'사업안내': [
+					{ title: '사업개요', href: 'business.php.html' },
+					{ title: '브랜드소개', href: 'brand.php.html' },
+					{ title: '입지환경', href: 'position.php.html' },
+					{ title: '프리미엄6', href: 'premium.php.html' },
+					{ title: '오시는길', href: 'location.php.html' }
+				],
+				'단지안내': [
+					{ title: '단지배치도', href: 'cpx_layout.php.html' },
+					{ title: '동호수배치도', href: 'no_layout.php.html' },
+					{ title: '커뮤니티', href: 'community.php.html' },
+					{ title: '스마트시스템', href: 'system.php.html' },
+					{ title: '구내용 이동통신설비 협의서', href: 'agreement.php.html' }
+				],
+				'세대안내': [
+					{ title: '평면안내', href: 'unitplan.php.html' },
+					{ title: 'E모델하우스', href: 'vr.php.html?CATE=01' },
+					{ title: '인테리어', href: 'interior.php.html' },
+					{ title: '마감재리스트', href: 'finishing.php.html' }
+				],
+				'분양안내': [
+					{ title: '모집공고', href: 'member_rec_anc.php.html' }
+				],
+				'홍보센터': [
+					{ title: '언론보도', href: 'news.php.html' },
+					{ title: '홍보영상', href: 'promotion.php.html' },
+					{ title: '이벤트당첨자', href: 'winner.php.html' }
+				],
+				'관심고객등록': [
+					{ title: '관심고객등록', href: 'registration.php.html' },
+					{ title: '방문예약', href: 'visit.html' }
+				]
+			};
 
-			if (cateLabel) {
-				cateLabel.textContent = '관심고객등록';
-			}
-			if (d1Current) {
-				d1Current.textContent = '관심고객등록';
-			}
-			if (d2Current) {
-				d2Current.textContent = '방문예약';
-			}
-			if (d2List) {
-				d2List.innerHTML =
-					'<li><a href="registration.php.html">관심고객등록</a></li>' +
-					'<li><a href="visit.html">방문예약</a></li>';
-			}
-		}
+			const drawer = document.getElementById('mNavDrawer');
+			const menuBtn = document.getElementById('visitMenuBtn');
 
-		syncVisitBreadcrumb();
-		$(window).on('load', syncVisitBreadcrumb);
-		setTimeout(syncVisitBreadcrumb, 100);
-		setTimeout(syncVisitBreadcrumb, 400);
+			function setDrawer(open) {
+				if (!drawer) return;
+				drawer.classList.toggle('is-open', open);
+				drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+				document.body.classList.toggle('m-nav-open', open);
+				if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				document.documentElement.style.overflow = open ? 'hidden' : '';
+				document.body.style.overflow = open ? 'hidden' : '';
+			}
+
+			function closeDropdowns() {
+				document.querySelectorAll('.m_sub_dd_col').forEach(function (col) {
+					col.classList.remove('is-open');
+					const btn = col.querySelector('.m_sub_dd_btn');
+					if (btn) btn.setAttribute('aria-expanded', 'false');
+				});
+			}
+
+			if (menuBtn) {
+				menuBtn.addEventListener('click', function (e) {
+					e.preventDefault();
+					setDrawer(!drawer.classList.contains('is-open'));
+				});
+			}
+
+			document.querySelectorAll('#mNavDrawer .m_nav_item.has-sub > .m_nav_depth1').forEach(function (btn) {
+				btn.addEventListener('click', function (e) {
+					e.preventDefault();
+					const item = btn.closest('.m_nav_item');
+					const willOpen = item && !item.classList.contains('is-active');
+					document.querySelectorAll('#mNavDrawer .m_nav_item.has-sub').forEach(function (el) {
+						el.classList.remove('is-active');
+					});
+					if (willOpen && item) item.classList.add('is-active');
+				});
+			});
+
+			document.addEventListener('click', function (e) {
+				const d1Link = e.target.closest('#mDepth1Dropdown .m_sub_dd_list a');
+				if (d1Link) {
+					const d1Name = d1Link.getAttribute('data-depth1');
+					const items = mSubMenus[d1Name];
+					if (items && items.length) {
+						e.preventDefault();
+						const cur1 = document.getElementById('mDepth1Current');
+						const list2 = document.getElementById('mDepth2List');
+						const cur2 = document.getElementById('mDepth2Current');
+						if (cur1) cur1.textContent = d1Name;
+						if (list2) {
+							list2.innerHTML = items.map(function (it) {
+								return '<li><a href="' + it.href + '">' + it.title + '</a></li>';
+							}).join('');
+						}
+						if (cur2) cur2.textContent = items[0].title;
+						closeDropdowns();
+						const dd2 = document.getElementById('mDepth2Dropdown');
+						if (dd2) {
+							dd2.classList.add('is-open');
+							const b2 = dd2.querySelector('.m_sub_dd_btn');
+							if (b2) b2.setAttribute('aria-expanded', 'true');
+						}
+					}
+					return;
+				}
+
+				const ddBtn = e.target.closest('.m_sub_dd_btn');
+				if (ddBtn) {
+					e.preventDefault();
+					const col = ddBtn.closest('.m_sub_dd_col');
+					const willOpen = col && !col.classList.contains('is-open');
+					closeDropdowns();
+					if (willOpen && col) {
+						col.classList.add('is-open');
+						ddBtn.setAttribute('aria-expanded', 'true');
+					}
+					return;
+				}
+
+				if (!e.target.closest('.m_sub_dd_col')) {
+					closeDropdowns();
+				}
+			});
+		})();
 
 		function syncVisitDropMenuPos() {
 			if (window.innerWidth < 992) return;
@@ -911,7 +1190,6 @@
 		$('.header .nav, .drop_menu').on('mouseenter focusin', syncVisitDropMenuPos);
 		$(window).on('resize load', syncVisitDropMenuPos);
 		setTimeout(syncVisitDropMenuPos, 150);
-
 	</script>
 </body>
 </html>

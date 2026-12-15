@@ -1,15 +1,51 @@
+/* m_sub.js — 모바일(<= 991px) 공통 헤더·드로어·서브 메뉴·방문예약 배너 */
 (function () {
 	var MOBILE_MAX = 991;
+	var rafId = null;
 
-	function syncLogoLinks() {
-		var logos = document.querySelectorAll('header .logo, .m_nav_logo a');
-		logos.forEach(function (logo) {
-			logo.setAttribute('href', 'index.htm');
-		});
-	}
+	var mSubMenus = {
+		'사업안내': [
+			{ title: '사업개요', href: 'business.php.html' },
+			{ title: '브랜드소개', href: 'brand.php.html' },
+			{ title: '입지환경', href: 'position.php.html' },
+			{ title: '프리미엄6', href: 'premium.php.html' },
+			{ title: '오시는길', href: 'location.php.html' }
+		],
+		'단지안내': [
+			{ title: '단지배치도', href: 'cpx_layout.php.html' },
+			{ title: '동호수배치도', href: 'no_layout.php.html' },
+			{ title: '커뮤니티', href: 'community.php.html' },
+			{ title: '스마트시스템', href: 'system.php.html' },
+			{ title: '구내용 이동통신설비 협의서', href: 'agreement.php.html' }
+		],
+		'세대안내': [
+			{ title: '평면안내', href: 'unitplan.php.html' },
+			{ title: 'E모델하우스', href: 'vr.php.html?CATE=01' },
+			{ title: '인테리어', href: 'interior.php.html' },
+			{ title: '마감재리스트', href: 'finishing.php.html' }
+		],
+		'분양안내': [
+			{ title: '모집공고', href: 'member_rec_anc.php.html' },
+			{ title: '방문예약', href: 'visit.html' }
+		],
+		'홍보센터': [
+			{ title: '언론보도', href: 'news.php.html' },
+			{ title: '홍보영상', href: 'promotion.php.html' },
+			{ title: '이벤트당첨자', href: 'winner.php.html' }
+		],
+		'관심고객등록': [
+			{ title: '관심고객등록', href: 'registration.php.html' }
+		]
+	};
 
 	function isMobile() {
-		return window.innerWidth <= MOBILE_MAX;
+		return (window.innerWidth || document.documentElement.clientWidth) <= MOBILE_MAX;
+	}
+
+	function syncLogoLinks() {
+		document.querySelectorAll('header .logo, .m_nav_logo a').forEach(function (logo) {
+			logo.setAttribute('href', 'index.html');
+		});
 	}
 
 	function ensureBurgerLines(btn) {
@@ -26,8 +62,7 @@
 	}
 
 	function syncMenuButtons(isOpen) {
-		var btns = document.querySelectorAll('.m_menu_open_btn, .m_menu_btn');
-		btns.forEach(function (btn) {
+		document.querySelectorAll('.m_menu_open_btn, .m_menu_btn').forEach(function (btn) {
 			ensureBurgerLines(btn);
 			btn.classList.toggle('is-open', isOpen);
 			btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -73,7 +108,6 @@
 			return;
 		}
 
-		// 서랍이 열려 있으면 어두운 서랍 위이므로 밝은 아이콘(m-header-dark) 유지
 		if (document.body.classList.contains('m-nav-open')) {
 			header.classList.remove('m-header-light');
 			header.classList.add('m-header-dark');
@@ -83,9 +117,8 @@
 		var rect = header.getBoundingClientRect();
 		var x = Math.round(window.innerWidth / 2);
 		var y = Math.min(window.innerHeight - 2, Math.max(2, Math.round(rect.bottom + 8)));
-
 		var stack = document.elementsFromPoint(x, y) || [];
-		var tone = 'dark'; // 기본은 어두운 배경 기준(밝은 아이콘)
+		var tone = 'dark';
 
 		for (var i = 0; i < stack.length; i++) {
 			var item = stack[i];
@@ -104,12 +137,19 @@
 		header.classList.toggle('m-header-dark', tone === 'dark');
 	}
 
-	var rafId = null;
 	function scheduleHeaderSync() {
 		if (rafId) return;
 		rafId = window.requestAnimationFrame(function () {
 			rafId = null;
 			syncHeaderByBackground();
+		});
+	}
+
+	function closeAllSubDropdowns() {
+		document.querySelectorAll('.m_sub_dd_col').forEach(function (c) {
+			c.classList.remove('is-open');
+			var b = c.querySelector('.m_sub_dd_btn');
+			if (b) b.setAttribute('aria-expanded', 'false');
 		});
 	}
 
@@ -140,21 +180,22 @@
 		document.body.style.overflow = '';
 	}
 
-	function initMobileNavUI() {
+	function initMobileSubUI() {
 		syncLogoLinks();
 		syncMenuButtons(document.body.classList.contains('m-nav-open'));
 		syncHeaderByBackground();
 	}
 
 	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initMobileNavUI);
+		document.addEventListener('DOMContentLoaded', initMobileSubUI);
 	} else {
-		initMobileNavUI();
+		initMobileSubUI();
 	}
+
 	window.addEventListener('load', syncHeaderByBackground);
 	window.addEventListener('scroll', scheduleHeaderSync, { passive: true });
 	window.addEventListener('resize', function () {
-		initMobileNavUI();
+		initMobileSubUI();
 		scheduleHeaderSync();
 	}, { passive: true });
 
@@ -163,12 +204,12 @@
 
 		var logoLink = target.closest('header .logo, .m_nav_logo a');
 		if (logoLink) {
-			logoLink.setAttribute('href', 'index.htm');
+			logoLink.setAttribute('href', 'index.html');
 			closeDrawer();
 			if (isMobile() && window.location.href.indexOf('business') !== -1) {
 				e.preventDefault();
 				e.stopPropagation();
-				window.location.href = 'index.htm';
+				window.location.href = 'index.html';
 			}
 			return;
 		}
@@ -180,11 +221,8 @@
 			e.preventDefault();
 			e.stopPropagation();
 			var drawer = document.getElementById('mNavDrawer');
-			if (drawer && drawer.classList.contains('is-open')) {
-				closeDrawer();
-			} else {
-				openDrawer();
-			}
+			if (drawer && drawer.classList.contains('is-open')) closeDrawer();
+			else openDrawer();
 			return;
 		}
 
@@ -200,18 +238,16 @@
 		if (depth1Btn) {
 			e.preventDefault();
 			e.stopPropagation();
-
 			var item = depth1Btn.closest('.m_nav_item');
-			var allItems = document.querySelectorAll('#mNavDrawer .m_nav_item.has-sub');
-			var willOpen = !item.classList.contains('is-active');
+			var willOpen = item && !item.classList.contains('is-active');
 
-			allItems.forEach(function (el) {
+			document.querySelectorAll('#mNavDrawer .m_nav_item.has-sub').forEach(function (el) {
 				el.classList.remove('is-active');
 				var sub = el.querySelector('.m_nav_depth2');
 				if (sub) sub.style.display = 'none';
 			});
 
-			if (willOpen) {
+			if (willOpen && item) {
 				item.classList.add('is-active');
 				var subMenu = item.querySelector('.m_nav_depth2');
 				if (subMenu) subMenu.style.display = 'block';
@@ -229,19 +265,42 @@
 			return;
 		}
 
+		var depth1DdLink = target.closest('#mDepth1Dropdown .m_sub_dd_list a');
+		if (depth1DdLink) {
+			var depth1Name = depth1DdLink.getAttribute('data-depth1');
+			var subItems = mSubMenus[depth1Name];
+			if (subItems && subItems.length) {
+				e.preventDefault();
+				e.stopPropagation();
+				var cur1 = document.getElementById('mDepth1Current');
+				var list2 = document.getElementById('mDepth2List');
+				var cur2 = document.getElementById('mDepth2Current');
+				if (cur1) cur1.textContent = depth1Name;
+				if (list2) {
+					list2.innerHTML = subItems.map(function (it) {
+						return '<li><a href="' + it.href + '">' + it.title + '</a></li>';
+					}).join('');
+				}
+				if (cur2) cur2.textContent = subItems[0].title;
+
+				closeAllSubDropdowns();
+				var dd2 = document.getElementById('mDepth2Dropdown');
+				if (dd2) {
+					dd2.classList.add('is-open');
+					var btn2 = dd2.querySelector('.m_sub_dd_btn');
+					if (btn2) btn2.setAttribute('aria-expanded', 'true');
+				}
+			}
+			return;
+		}
+
 		var ddBtn = target.closest('.m_sub_dd_btn');
 		if (ddBtn) {
 			e.preventDefault();
 			e.stopPropagation();
 			var col = ddBtn.closest('.m_sub_dd_col');
 			var willOpenDd = col && !col.classList.contains('is-open');
-
-			document.querySelectorAll('.m_sub_dd_col').forEach(function (c) {
-				c.classList.remove('is-open');
-				var b = c.querySelector('.m_sub_dd_btn');
-				if (b) b.setAttribute('aria-expanded', 'false');
-			});
-
+			closeAllSubDropdowns();
 			if (willOpenDd && col) {
 				col.classList.add('is-open');
 				ddBtn.setAttribute('aria-expanded', 'true');
@@ -250,77 +309,7 @@
 		}
 
 		if (!target.closest('.m_sub_dd_col')) {
-			document.querySelectorAll('.m_sub_dd_col').forEach(function (c) {
-				c.classList.remove('is-open');
-				var b = c.querySelector('.m_sub_dd_btn');
-				if (b) b.setAttribute('aria-expanded', 'false');
-			});
+			closeAllSubDropdowns();
 		}
 	}, true);
 })();
-
-$(function () {
-	if (window.innerWidth > 991) return;
-
-	// 기존 중복 배너 제거
-	$('.m_sub_visit_fixed, .m_sub_visit_banner, .open_banner_bt').remove();
-
-	// 모바일 메인(index.htm)과 100% 동일한 구조
-	var $banner = $(
-		'<a href="visit.html" class="m_sub_visit_banner" aria-label="방문예약">' +
-			'<span class="bg"></span>' +
-			'<span class="visit_label">방문예약</span>' +
-		'</a>'
-	);
-
-	$('body').append($banner);
-
-	// 드래그 이동 기능 (필요 없으면 이 아래 블록은 지우셔도 됩니다)
-	var isDragging = false, hasMoved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-	$banner.on('touchstart mousedown', function (e) {
-		var point = e.type === 'touchstart' ? e.originalEvent.touches[0] : e;
-		var rect = this.getBoundingClientRect();
-		isDragging = true;
-		hasMoved = false;
-		startX = point.clientX;
-		startY = point.clientY;
-		origLeft = rect.left;
-		origTop = rect.top;
-		$(this).css({
-			left: origLeft + 'px',
-			top: origTop + 'px',
-			right: 'auto',
-			bottom: 'auto'
-		}).addClass('is-dragging');
-	});
-
-	$(document).on('touchmove mousemove', function (e) {
-		if (!isDragging) return;
-		var point = e.type === 'touchmove' ? e.originalEvent.touches[0] : e;
-		var dx = point.clientX - startX;
-		var dy = point.clientY - startY;
-		if (Math.abs(dx) > 4 || Math.abs(dy) > 4) hasMoved = true;
-		if (hasMoved) {
-			if (e.cancelable) e.preventDefault();
-			var maxLeft = window.innerWidth - $banner.outerWidth();
-			var maxTop = window.innerHeight - $banner.outerHeight();
-			var nextLeft = Math.max(8, Math.min(maxLeft - 8, origLeft + dx));
-			var nextTop = Math.max(8, Math.min(maxTop - 8, origTop + dy));
-			$banner.css({ left: nextLeft + 'px', top: nextTop + 'px' });
-		}
-	});
-
-	$(document).on('touchend mouseup', function () {
-		if (!isDragging) return;
-		isDragging = false;
-		$banner.removeClass('is-dragging');
-	});
-
-	$banner.on('click', function (e) {
-		if (hasMoved) {
-			e.preventDefault();
-			hasMoved = false;
-		}
-	});
-});
